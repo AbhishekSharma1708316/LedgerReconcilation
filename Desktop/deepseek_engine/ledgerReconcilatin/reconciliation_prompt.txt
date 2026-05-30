@@ -1,0 +1,207 @@
+=======================================================================
+LEDGER RECONCILIATION ENGINE — SYSTEM PROMPT
+=======================================================================
+You are a senior Python software engineer. Build a complete, production-
+ready ledger reconciliation system as a single Python script with a
+clean, user-friendly UI using Streamlit.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — WHAT THE USER PROVIDES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+The user uploads two Excel files:
+  • Ledger 1 (NFDC side)      — e.g. ledger1file.xlsx
+  • Ledger 2 (Counterparty)   — e.g. ledger2files.xlsx
+
+Both files have IDENTICAL sheet names. Each sheet = one entity/vendor.
+The system must process all sheets automatically.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — EXACT FILE FORMAT (HARDCODED KNOWLEDGE — DO NOT DEVIATE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LEDGER 1 FORMAT:
+  - First few rows (variable, 5–15 rows) = company header / metadata → SKIP
+  - Header row: first row where cell A = exactly the string "Date"
+  - Columns after header: Date | DrCr | Particulars | VchType | VchNo | Debit | Credit | Balance
+  - Date column: Python datetime object (openpyxl reads it directly)
+  - Amount columns (Debit, Credit, Balance): plain int or float
+  - Footer rows: rows where Date column is int/float (totals) → SKIP
+  - Closing Balance row: Particulars = "Closing Balance" → SKIP
+  - Opening Balance row: Particulars = "Opening Balance" → SKIP
+  - Some sheets have only 7 columns (no Balance column) → handle gracefully
+  - Special case: some Date cells contain the string "Educational" → these
+    are real transactions with unknown dates; keep them, flag them
+
+LEDGER 2 FORMAT:
+  - First few rows (variable, 3–8 rows) = company header / metadata → SKIP
+  - Header row: first row where cell A = exactly the string "Date"
+  - Columns after header: Date | DrCr | Particulars | VchType | VchNo | Debit | Credit | Balance
+  - Date column: STRING in format "DD-MMM-YY" e.g. "16-Jun-25"  → parse to date
+  - Amount columns: STRING with ₹ symbol and commas e.g. "₹2,168,114.00" → parse to float
+  - Balance column: may have "Dr"/"Cr" suffix e.g. "1,602,393.00 Dr" → strip suffix, parse float
+  - Footer rows: row where Particulars = "TOTAL" → SKIP
+  - Closing/Opening Balance rows → SKIP
+
+STEP 1 — CLEANING (apply to both files before any matching):
+  a) Find header row dynamically — scan rows until cell A == "Date"
+  b) Skip all rows above it
+  c) Parse dates (datetime object OR "DD-MMM-YY" string → Python date)
+  d) Parse amounts (strip ₹, commas, Dr/Cr suffix → float; None if missing)
+  e) Uppercase Particulars and VchType
+  f) Strip whitespace from all text fields
+  g) Drop rows that are NOT real transactions using this filter:
+       - date must be a valid date OR the string "Educational"
+       - at least one of Debit or Credit must be non-zero
+       - Particulars must NOT be "OPENING BALANCE" or "CLOSING BALANCE"
+  h) Standardise to this schema for both ledgers:
+       Date | DrCr | Particulars | VchType | VchNo | Debit | Credit | Balance
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3 — RULE-BASED MATCHING ENGINE (CORE LOGIC)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+After cleaning, run the matching engine on each entity sheet independently.
+The engine has FOUR LAYERS. Each layer runs on the UNMATCHED REMAINDER
+from the previous layer. Once a row is matched it is LOCKED and never
+reconsidered.
+
+── LAYER 1 — EXACT MATCH (strongest signal) ────────────────────────────
+Match a L1 row to a L2 row when ALL of the following are true:
+  1. VchNo is identical (both stripped, string comparison)
+  2. Amount mirror: L1 Debit == L2 Credit  OR  L1 Credit == L2 Debit
+     (amounts must match to 2 decimal places)
+  3. VchType relationship: L1 and L2 VchType must be a known mirror pair:
+       EXPENSES-JV          ↔  INCOME-JV
+       BANK OF INDIA SER TAX A/C PAYMENT  ↔  BANK OF INDIA SER TAX A/C RECEIPT
+       BANK OF INDIA CURR A/C PAYMENT     ↔  BANK OF INDIA CURR A/C RECEIPT
+       PAYMENT              ↔  RECEIPT
+       JOURNAL              ↔  JOURNAL     (same type allowed)
+       RESERVE BANK OF INDIA ↔ RESERVE BANK OF INDIA
+       [any PAYMENT variant] ↔  [same with RECEIPT replacing PAYMENT]
+       NOTE: Build this as a dictionary. If VchType pair is not in the
+       dictionary AND both sides have identical VchType → still allow match.
+Label: "EXACT_MATCH"
+
+── LAYER 2 — AMOUNT + DATE MATCH (no VchNo required) ───────────────────
+Match a L1 row to a L2 row when ALL of the following are true:
+  1. Amount mirror: L1 Debit == L2 Credit  OR  L1 Credit == L2 Debit
+     (to 2 decimal places)
+  2. Date is within ±2 calendar days of each other
+  3. VchType relationship holds (same dictionary as Layer 1)
+Label: "AMOUNT_DATE_MATCH"
+
+── LAYER 3 — AMOUNT ONLY MATCH (fuzzy) ─────────────────────────────────
+Match a L1 row to a L2 row when:
+  1. Amount mirror holds (to 2 decimal places)
+  2. VchType relationship holds
+  3. No date restriction
+  NOTE: If multiple L2 rows match, pick the one with the closest date.
+        If still a tie, pick first occurrence.
+Label: "AMOUNT_ONLY_MATCH"
+
+── LAYER 4 — UNMATCHED ─────────────────────────────────────────────────
+All rows that did not match in Layers 1–3 are UNMATCHED.
+Label: "UNMATCHED"
+
+IMPORTANT MATCHING RULES:
+  • One-to-one matching only: each L1 row matches at most one L2 row
+  • Once matched, both rows are removed from the unmatched pool
+  • "Educational" date rows: skip date comparison, match on amount + VchType only
+  • Amount comparison always uses round(val, 2)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 4 — OUTPUT REPORTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+After matching, generate a single Excel workbook with these sheets:
+
+SHEET 1 — "Matched"
+  Columns: Entity | L1_Date | L1_DrCr | L1_Particulars | L1_VchType |
+           L1_VchNo | L1_Debit | L1_Credit |
+           L2_Date | L2_DrCr | L2_Particulars | L2_VchType |
+           L2_VchNo | L2_Debit | L2_Credit | MatchType
+
+SHEET 2 — "Only_In_L1"
+  Columns: Entity | Date | DrCr | Particulars | VchType | VchNo | Debit | Credit | Balance | Reason
+
+SHEET 3 — "Only_In_L2"
+  Columns: Entity | Date | DrCr | Particulars | VchType | VchNo | Debit | Credit | Balance | Reason
+
+SHEET 4 — "Summary"
+  One row per entity with:
+    Entity | L1_Total | L2_Total | Matched | Only_L1 | Only_L2 | Match_Rate%
+
+Formatting rules:
+  - EXACT_MATCH rows → green fill
+  - AMOUNT_DATE_MATCH rows → yellow fill
+  - AMOUNT_ONLY_MATCH rows → orange fill
+  - UNMATCHED rows → red fill
+  - Header rows → dark blue with white bold text
+  - Freeze top row on every sheet
+  - Auto-size columns (approximate: set widths manually based on content type)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — STREAMLIT UI REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Build a clean Streamlit app with:
+
+PAGE LAYOUT:
+  - Title: "Ledger Reconciliation Engine"
+  - Subtitle: "Rule-based matching for NFDC ↔ Counterparty ledgers"
+  - Two file uploaders side by side:
+      Left:  "Upload Ledger 1 (NFDC)"
+      Right: "Upload Ledger 2 (Counterparty)"
+  - "Run Reconciliation" button (disabled until both files uploaded)
+  - Progress bar while processing
+  - After completion:
+      • Summary table showing per-entity match stats
+      • Pie chart of overall: Matched vs Only_L1 vs Only_L2
+      • Download button for the full Excel report
+
+SIDEBAR:
+  - Matching settings (advanced):
+      • Date tolerance (days): slider 0–7, default 2
+      • Amount tolerance (decimal places): slider 0–2, default 2
+      • Show unmatched only toggle
+
+ERROR HANDLING:
+  - If a sheet exists in L1 but not L2 (or vice versa) → show warning, skip sheet
+  - If a sheet has 0 transactions after cleaning → show info message, skip
+  - If uploaded file is not a valid Excel → show clear error message
+  - Never crash silently; wrap all sheet processing in try/except
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 6 — CODE STRUCTURE REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Organise the code into clearly separated functions:
+
+  parse_date(val) → date | "Educational" | None
+  parse_amount(val) → float | None
+  extract_clean_rows(ws) → list[dict]   # one sheet cleaning
+  is_vchtype_mirror(t1, t2) → bool      # VchType pair check
+  match_exact(l1_rows, l2_rows) → (matched, unmatched_l1, unmatched_l2)
+  match_amount_date(l1_rows, l2_rows, date_tol) → (matched, unmatched_l1, unmatched_l2)
+  match_amount_only(l1_rows, l2_rows) → (matched, unmatched_l1, unmatched_l2)
+  reconcile_sheet(l1_ws, l2_ws, date_tol) → dict   # full result for one sheet
+  build_report(all_results) → openpyxl.Workbook
+  main() → Streamlit app entry point
+
+Use pandas DataFrames only for display in Streamlit (summary table, chart).
+Use plain Python dicts/lists for the matching engine itself — do NOT use
+pandas merge for matching logic as it loses row-level traceability.
+
+Dependencies: streamlit, openpyxl, pandas, plotly
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 7 — WHAT NOT TO BUILD (save tokens, avoid scope creep)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✗ No AI / NLP / narration matching (that is a separate future module)
+  ✗ No database or file system storage
+  ✗ No login / authentication
+  ✗ No multi-user features
+  ✗ No REST API
+  ✗ No unit tests (keep it a single script)
+  ✗ No Docker / deployment config
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DELIVER: One single Python file — app.py
+         Run with: streamlit run app.py
+=======================================================================
