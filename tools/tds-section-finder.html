@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free TDS section finder for FY 2026-27. Search by payment type or old section number to get the rate, threshold and the new Section 392, 393 or 394 you report under after the Income-tax Act 2025 renumbering.">
+<title>TDS Section Finder FY 2026-27 — Rates &amp; Thresholds | Reconciler AI</title>
+<meta name="theme-color" content="#12372F">
+<link rel="canonical" href="https://www.reconcilerai.com/tools/tds-section-finder">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="keywords" content="tds section finder, tds rate chart fy 2026-27, section 393 tds, section 392 salary tds, 194c new section number, 194j rate 2 percent or 10 percent, tds threshold limits 2026, tds section list india">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="../assets/favicon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../css/paper.css" />
+<link rel="stylesheet" href="../css/nav-dock.css" />
+<link rel="stylesheet" href="../css/tools.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TDS Section Finder",
+      "url": "https://www.reconcilerai.com/tools/tds-section-finder",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Searchable reference of TDS and TCS rates, thresholds and section numbers for FY 2026-27, mapping the old 194-series to the consolidated Sections 392, 393 and 394 of the Income-tax Act 2025.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Reconciler AI",
+        "url": "https://www.reconcilerai.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.reconcilerai.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free tools",
+          "item": "https://www.reconcilerai.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TDS Section Finder",
+          "item": "https://www.reconcilerai.com/tools/tds-section-finder"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I still quote Section 194C on a TDS return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for transactions where the earlier of credit or payment falls on or after 1 April 2026. Those are reported under Section 393 with a numeric payment code. The Income Tax Department has confirmed that quoting the old 194-series numbers on post-April transactions can produce system-level validation errors. Transactions up to 31 March 2026 continue under the old numbering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Act applies if I credited in March but paid in April 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1961 Act. The trigger is the earlier of credit or payment. Crediting the party on 28 March 2026 and paying on 5 April 2026 means the earlier event fell in March, so old section codes and old forms apply even though the challan is deposited later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does this tool not show the numeric payment code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because published sources disagree on them. Contractor payments under the old Section 194C, for example, are given as codes 1005 and 1006 by one source and 1023 and 1024 by two others, and CBDT has not released a consolidated public mapping. Quoting a wrong code produces a defective return and can block the deductee's credit in Form 26AS, so the tool gives you the parent section and rate with certainty and tells you to confirm the code in the dropdown on the e-Pay Tax portal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the TDS rate if the deductee has no PAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twenty per cent, or the rate otherwise applicable, whichever is higher. For Section 192A it is 20%. Sections 206AB and 206CCA, which imposed higher rates on non-filers, were omitted with effect from 1 April 2025, so that additional check no longer applies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the 10% and 2% rates under Section 194J?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Professional fees attract 10%, while fees for technical services, royalty for film distribution and payments to call centres attract 2%. Deducting 10% where 2% applies over-deducts from the vendor; deducting 2% where 10% applies leaves you short and exposed to interest under Section 201(1A). It is the most commonly missed distinction in the section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which return form do I file now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form 138 replaces Form 24Q for salary, Form 140 replaces Form 26Q for non-salary residents, Form 144 replaces Form 27Q for non-residents, and Form 143 replaces Form 27EQ for TCS. Due dates are unchanged at 31 July, 31 October, 31 January and 31 May."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a TAN for every deduction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Deductions under the old Sections 194-IA on property purchase, 194-IB on rent by individuals, and 194M on contract or professional payments by individuals not under audit are made against PAN using a challan-cum-statement, with no TAN required. These also follow a 30-day deposit rule rather than the 7th of the following month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has Section 194T changed anything for partnerships?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and it is widely missed. From 1 April 2025 a firm must deduct 10% on salary, remuneration, commission, bonus or interest paid to a partner once the aggregate crosses ₹20,000 in a year. Partner drawings were previously outside TDS altogether, so many firms have no process for it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-accent="violet" data-dock="on">
+<a href="#tool" class="skip">Skip to calculator</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-mark" viewBox="0 0 600.000000 584.000000"><g transform="translate(0.000000,584.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M2640 5409 c-178 -30 -245 -43 -334 -65 -102 -26 -305 -96 -341 -118 -11 -7 -60 -31 -110 -52 -148 -66 -281 -148 -467 -291 -31 -23 -60 -43 -65 -43 -15 0 -344 -333 -361 -365 -8 -16 -39 -60 -68 -96 -75 -95 -153 -218 -213 -339 -29 -58 -56 -112 -62 -120 -17 -28 -39 -82 -39 -96 0 -8 -4 -14 -10 -14 -5 0 -10 -9 -10 -20 0 -11 -9 -43 -20 -72 -29 -76 -76 -263 -100 -402 -32 -186 -51 -166 160 -166 99 0 180 4 180 9 0 22 31 185 37 195 4 6 6 23 4 38 -1 16 2 28 9 28 6 0 10 8 9 18 -1 9 1 24 4 32 4 8 23 64 43 125 182 552 634 1041 1189 1283 110 49 246 97 300 107 22 4 45 11 50 15 15 12 205 50 302 60 111 12 103 -3 103 191 0 185 -4 188 -190 158z"/><path d="M3180 5246 c0 -174 0 -174 68 -181 102 -10 293 -45 327 -60 17 -8 66 -23 110 -35 643 -172 1248 -759 1451 -1410 9 -30 21 -60 25 -66 5 -6 6 -14 2 -17 -3 -4 0 -13 7 -22 7 -8 9 -15 6 -15 -4 0 -2 -8 3 -18 5 -10 17 -61 25 -113 9 -52 19 -109 22 -127 5 -32 5 -32 182 -30 202 3 196 -6 146 247 -62 312 -154 543 -332 834 -23 37 -42 72 -42 77 0 6 -4 10 -8 10 -11 0 -132 155 -132 169 0 12 -339 351 -351 351 -6 0 -57 36 -114 80 -128 97 -302 203 -421 255 -49 22 -91 42 -94 45 -8 9 -154 64 -260 98 -162 52 -437 102 -560 102 -60 0 -60 0 -60 -174z"/><path d="M3454 4152 c-186 -191 -395 -404 -463 -474 -69 -71 -128 -128 -131 -128 -7 0 -65 49 -182 150 -31 28 -59 50 -63 50 -13 0 -285 -270 -293 -290 -4 -10 603 -614 621 -618 7 -1 46 32 87 75 40 43 197 202 347 353 150 152 273 281 273 287 0 6 6 13 13 15 6 2 130 122 273 268 l261 265 -91 89 c-50 49 -141 138 -202 197 l-111 108 -339 -347z"/><path d="M1843 4110 c-161 -38 -195 -211 -62 -317 23 -18 51 -33 63 -33 12 0 143 -1 291 -2 l270 -1 104 106 c121 123 95 125 246 -18 98 -94 99 -94 116 -63 7 12 77 87 156 166 79 79 142 149 140 155 -4 14 -1268 21 -1324 7z"/><path d="M1795 3563 c-147 -77 -128 -279 30 -322 43 -12 495 -16 495 -4 0 3 -48 52 -107 108 -106 102 -106 102 -60 149 26 26 47 51 47 57 0 5 7 9 15 9 8 0 15 5 15 10 0 18 -399 12 -435 -7z"/><path d="M3733 3416 c-90 -90 -163 -169 -163 -175 0 -15 737 -16 777 0 109 41 147 171 77 264 -55 71 -70 75 -316 74 l-213 0 -162 -163z"/><path d="M1805 3053 c-147 -77 -152 -250 -9 -323 37 -19 60 -20 536 -20 274 0 498 3 498 8 0 4 -79 85 -177 180 l-178 172 -320 0 c-271 -1 -325 -3 -350 -17z"/><path d="M3272 2921 c-228 -232 -322 -330 -322 -336 0 -3 157 -5 349 -5 223 0 352 -4 356 -10 15 -25 85 -10 138 29 105 78 195 101 393 101 109 0 134 3 171 21 140 68 144 223 8 313 -39 26 -39 26 -500 24 l-460 -1 -133 -136z"/><path d="M420 2713 c0 -161 142 -733 189 -762 5 -4 18 -29 29 -58 94 -249 466 -728 688 -887 23 -17 85 -64 138 -104 233 -178 574 -341 851 -407 198 -47 492 -91 508 -76 4 4 6 86 5 181 l-3 174 -130 17 c-138 18 -234 36 -250 49 -5 4 -35 13 -65 20 -153 35 -418 144 -541 223 -58 37 -77 88 -48 123 6 8 9 25 7 39 -3 14 -2 25 2 25 4 0 10 10 14 23 37 151 246 225 536 193 435 -50 453 -51 587 -38 352 33 660 172 1225 554 128 86 283 182 343 213 144 74 185 115 185 186 0 57 -55 129 -98 129 -11 0 -22 6 -25 13 -5 16 -274 17 -308 0 -13 -6 -46 -16 -74 -23 -74 -17 -230 -76 -316 -121 -77 -40 -77 -40 -75 -122 2 -124 -45 -210 -154 -285 -194 -135 -457 -145 -885 -35 -150 39 -196 47 -276 47 -104 1 -102 9 10 36 65 15 324 8 416 -11 117 -26 427 -17 512 14 178 64 265 192 195 286 -41 56 -64 60 -337 58 -291 -2 -300 0 -670 90 -601 148 -1119 -92 -1405 -650 -26 -49 -50 -90 -55 -90 -40 -5 -222 377 -281 588 -16 55 -32 103 -37 106 -5 4 -7 17 -6 30 2 13 0 29 -4 35 -4 7 -15 68 -24 138 l-18 126 -177 0 c-178 0 -178 0 -178 -47z"/><path d="M5235 2748 c-3 -11 -23 -131 -42 -265 -3 -18 -9 -33 -14 -33 -5 0 -6 -7 -3 -15 4 -8 3 -23 -2 -32 -4 -10 -8 -20 -9 -23 -1 -3 -4 -12 -8 -20 -3 -8 -15 -46 -27 -85 -212 -675 -814 -1242 -1505 -1416 -27 -6 -55 -16 -60 -20 -13 -10 -156 -36 -281 -52 l-99 -12 -3 -178 c-3 -205 -21 -184 146 -167 275 30 512 93 720 191 57 27 109 49 115 49 25 1 223 119 343 205 69 50 144 103 167 120 50 35 329 313 354 352 9 15 42 60 73 98 264 331 453 811 485 1233 l6 82 -176 0 c-132 0 -177 -3 -180 -12z"/></g></symbol></svg>
+
+
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="lockup" href="../index.html" aria-label="Reconciler AI — home">
+      <img class="logo-img" src="../assets/logo.png" alt="Reconciler AI" width="35" height="34" />
+      <span class="wordmark">Reconciler <span class="ai">AI</span></span>
+    </a>
+    <div class="nav__mid">
+      <div class="navitem">
+        <a class="navtop" href="../software.html">Services
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5l3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="submenu">
+          <a href="../software.html">Custom Software Development<span>Systems built to a written specification</span></a>
+          <a href="../social.html">Social Media Management<span>Institutional communications, run to a cycle</span></a>
+        </div>
+      </div>
+      <a href="../reconciler.html">Reconciler AI</a>
+      <a href="../tools/index.html" class="on" aria-current="page">Tools</a>
+      <a href="../company.html">Company</a>
+    </div>
+    <div class="nav__cta">
+      <a class="linkcta" href="../index.html#contact">Contact</a>
+      <a class="navbtn" href="../index.html#contact">Start a Project
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="railnav" aria-label="Primary (docked)">
+  <img class="railnav__mk" src="../assets/logo.png" alt="" width="26" height="25" />
+  <a href="../index.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Home</a>
+  <a href="../software.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Software</a>
+  <a href="../social.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg>Social</a>
+  <a href="../reconciler.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/></svg>Reconciler AI</a>
+  <a href="../tools/index.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Tools</a>
+  <a href="../company.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V6.5L12 4l7 2.5V20M9.5 20v-4h5v4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Company</a>
+  <a class="railnav__cta" href="../index.html#contact">Start a Project</a>
+</nav>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="../software.html">Services</a>
+  <a class="sub" href="../software.html">Custom Software Development</a>
+  <a class="sub" href="../social.html">Social Media Management</a>
+  <a href="../reconciler.html">Reconciler AI</a>
+  <a href="../tools/index.html">Tools</a>
+  <a href="../company.html">Company</a>
+  <a href="../index.html#contact">Contact</a>
+  <a class="navbtn" href="../index.html#contact">Start a Project</a>
+</nav>
+
+
+
+<main class="pt">
+
+<section class="phero"><div class="wrap">
+  <nav class="tcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Free tools</a><span class="sep" aria-hidden="true">/</span><span>TDS section finder</span></nav>
+  <span class="eyebrow rv" style="margin-bottom:20px">Income tax · Sections 392–394</span>
+  <h1 class="h-lg rv" data-d="1">TDS section finder <span class="ser">for FY 2026-27.</span></h1>
+  <p class="lead rv" data-d="2">Search by payment type or old section number to get the rate, the threshold and the section you now report under. Covers 37 payment types across TDS and TCS.</p>
+  <div class="tflag rv" data-d="3">
+    <span class="ic" aria-hidden="true">◆</span>
+    <div><strong>On payment codes:</strong> published sources disagree on the numeric codes under Section 393 — contractor payments are given as 1005/1006 by one and 1023/1024 by others, and CBDT has issued no consolidated public mapping. This tool gives you the rate, threshold and parent section, which are settled, and asks you to confirm the numeric code on the e-Pay Tax portal. A wrong code means a defective return and a blocked credit for your vendor.</div>
+  
+</div>
+</div></section>
+
+<section class="sec-sm" id="tool"><div class="wrap">
+  <div class="tpanel rv-s" id="finder">
+    <div class="thead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg></span><div><h2>Find your section</h2><span class="rule"></span></div></div>
+    <div class="tsearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>
+      <input type="search" id="q" placeholder="Try &quot;rent&quot;, &quot;194J&quot;, &quot;contractor&quot;, &quot;commission&quot;…" autocomplete="off">
+    </div>
+    <div class="tchips" id="chips"><button class="tchip" type="button" data-g="all" aria-pressed="true">All</button><button class="tchip" type="button" data-g="contract" aria-pressed="false">Contractors</button><button class="tchip" type="button" data-g="professional" aria-pressed="false">Professional</button><button class="tchip" type="button" data-g="rent" aria-pressed="false">Rent</button><button class="tchip" type="button" data-g="commission" aria-pressed="false">Commission</button><button class="tchip" type="button" data-g="interest" aria-pressed="false">Interest & dividend</button><button class="tchip" type="button" data-g="property" aria-pressed="false">Property</button><button class="tchip" type="button" data-g="salary" aria-pressed="false">Salary</button><button class="tchip" type="button" data-g="other" aria-pressed="false">Other</button><button class="tchip" type="button" data-g="nonresident" aria-pressed="false">Non-resident</button><button class="tchip" type="button" data-g="tcs" aria-pressed="false">TCS</button></div>
+    <div class="tcount" id="count"></div>
+    <div class="tfind" id="results"></div>
+  </div>
+
+    <div class="tmeta">
+      <div class="tmeta__c"><span class="tmeta__k">Last reviewed</span><div class="tmeta__v"><strong>August 2026</strong> &middot; checked against the rates and thresholds in force for FY 2026-27.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Methodology</span><div class="tmeta__v">Payment types are mapped to their TDS section with the rate and annual threshold in force for the financial year shown. Rates assume a valid PAN; a higher rate applies under Section 206AA where PAN is not furnished.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Source</span><div class="tmeta__v">Income-tax Act, 1961 &mdash; Chapter XVII-B; rates as notified for FY 2026-27.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Disclaimer</span><div class="tmeta__v">This calculator is provided for guidance and runs entirely in your browser &mdash; nothing you enter is transmitted to us. It is not tax, legal or accounting advice, and it does not replace the judgement of the professional signing off a return. Verify against the current law before relying on a figure.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Related tools</span><div class="trel"><a href="tds-interest-calculator.html">TDS interest &amp; late fee</a><a href="hra-exemption-calculator.html">HRA exemption</a><a href="index.html">All calculators</a></div></div>
+    </div>
+</div></section>
+
+<section class="sec-sm"><div class="wrap">
+  <h2 class="h-md rv" style="margin-bottom:14px">What changed on 1 April 2026</h2>
+  <p class="tlede rv" data-d="1">The Income-tax Act 2025 replaced the 1961 Act. For TDS, the renumbering is the part that breaks filings.</p>
+  <div class="tprose rv" data-d="2">
+    <p>The entire 194-series has been consolidated. Rather than a separate section for each payment type, there is now one section with a schedule of payment types inside it:</p>
+    <div class="tform">Section 392  →  TDS on salary            (was 192)
+Section 393  →  All other TDS            (was the whole 194-series)
+Section 394  →  TCS                      (was 206C)</div>
+    <p>Rates and thresholds themselves are <strong>unchanged</strong>. What changed is the label you put on the challan and the return. The Income Tax Department has confirmed that quoting an old section number on a post-April transaction can trigger validation errors at the system level.</p>
+
+    <h3>The test is the earlier of credit or payment</h3>
+    <p>This decides which Act applies, and it catches people out at the year boundary. If you credited a vendor's account on 28 March 2026 and paid them on 5 April 2026, the earlier event is the March credit — so the old numbering applies, even though the challan is deposited in April. You will be filing under both regimes for several quarters.</p>
+
+    <h3>Return forms</h3>
+    <div class="tform">24Q   →  Form 138     TDS on salary
+26Q   →  Form 140     TDS, non-salary residents
+27Q   →  Form 144     TDS, non-residents
+27EQ  →  Form 143     TCS</div>
+    <p>Due dates are unchanged: 31 July, 31 October, 31 January and 31 May for Q1 to Q4.</p>
+
+    <h3>Where PAN is missing</h3>
+    <p>Deduct at 20% or the applicable rate, whichever is higher. Note that Sections 206AB and 206CCA — the higher rates for non-filers — were omitted with effect from 1 April 2025, so that separate compliance check has gone.</p>
+  </div>
+</div></section>
+
+<section class="sec-sm"><div class="wrap">
+  <h2 class="h-md rv" style="margin-bottom:26px">Questions people ask</h2>
+  <div class="rv" data-d="1"><div class="tfaq"><details><summary>Do I still quote Section 194C on a TDS return?</summary><div class="b"><p>Not for transactions where the earlier of credit or payment falls on or after 1 April 2026. Those are reported under Section 393 with a numeric payment code. The Income Tax Department has confirmed that quoting the old 194-series numbers on post-April transactions can produce system-level validation errors. Transactions up to 31 March 2026 continue under the old numbering.</p></div></details><details><summary>Which Act applies if I credited in March but paid in April 2026?</summary><div class="b"><p>The 1961 Act. The trigger is the earlier of credit or payment. Crediting the party on 28 March 2026 and paying on 5 April 2026 means the earlier event fell in March, so old section codes and old forms apply even though the challan is deposited later.</p></div></details><details><summary>Why does this tool not show the numeric payment code?</summary><div class="b"><p>Because published sources disagree on them. Contractor payments under the old Section 194C, for example, are given as codes 1005 and 1006 by one source and 1023 and 1024 by two others, and CBDT has not released a consolidated public mapping. Quoting a wrong code produces a defective return and can block the deductee's credit in Form 26AS, so the tool gives you the parent section and rate with certainty and tells you to confirm the code in the dropdown on the e-Pay Tax portal.</p></div></details><details><summary>What is the TDS rate if the deductee has no PAN?</summary><div class="b"><p>Twenty per cent, or the rate otherwise applicable, whichever is higher. For Section 192A it is 20%. Sections 206AB and 206CCA, which imposed higher rates on non-filers, were omitted with effect from 1 April 2025, so that additional check no longer applies.</p></div></details><details><summary>What is the difference between the 10% and 2% rates under Section 194J?</summary><div class="b"><p>Professional fees attract 10%, while fees for technical services, royalty for film distribution and payments to call centres attract 2%. Deducting 10% where 2% applies over-deducts from the vendor; deducting 2% where 10% applies leaves you short and exposed to interest under Section 201(1A). It is the most commonly missed distinction in the section.</p></div></details><details><summary>Which return form do I file now?</summary><div class="b"><p>Form 138 replaces Form 24Q for salary, Form 140 replaces Form 26Q for non-salary residents, Form 144 replaces Form 27Q for non-residents, and Form 143 replaces Form 27EQ for TCS. Due dates are unchanged at 31 July, 31 October, 31 January and 31 May.</p></div></details><details><summary>Do I need a TAN for every deduction?</summary><div class="b"><p>No. Deductions under the old Sections 194-IA on property purchase, 194-IB on rent by individuals, and 194M on contract or professional payments by individuals not under audit are made against PAN using a challan-cum-statement, with no TAN required. These also follow a 30-day deposit rule rather than the 7th of the following month.</p></div></details><details><summary>Has Section 194T changed anything for partnerships?</summary><div class="b"><p>Yes, and it is widely missed. From 1 April 2025 a firm must deduct 10% on salary, remuneration, commission, bonus or interest paid to a partner once the aggregate crosses ₹20,000 in a year. Partner drawings were previously outside TDS altogether, so many firms have no process for it.</p></div></details></div></div>
+</div></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__b">
+        <a class="lockup" href="../index.html">
+          <img class="logo-img logo-img--sm" src="../assets/logo.png" alt="" width="31" height="30" />
+          <span class="wordmark">Reconciler <span class="ai">AI</span></span>
+        </a>
+        <p>Technology built for institutions &mdash; and built to be checked against what was promised.</p>
+      </div>
+      <div><h5>Services</h5><div class="foot__col">
+        <a href="../software.html">Custom Software</a>
+        <a href="../social.html">Social Media Management</a>
+        <a href="../reconciler.html">Reconciler AI</a>
+      </div></div>
+      <div><h5>Resources</h5><div class="foot__col">
+        <a href="../tools/index.html">Free tools</a>
+        <a href="../tools/tds-section-finder.html">TDS section finder</a>
+        <a href="../tools/msme-interest-calculator.html">MSME interest</a>
+      </div></div>
+      <div><h5>Company</h5><div class="foot__col">
+        <a href="../team.html">Team</a>
+        <a href="../company.html">Company</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="mailto:connect@reconcilerai.com?subject=CV%20%E2%80%94%20Reconciler%20AI">Send a CV</a>
+      </div></div>
+      <div><h5>Legal</h5><div class="foot__col">
+        <a href="../privacy-policy.html">Privacy</a>
+        <a href="../terms-of-use.html">Terms</a>
+        <a href="../privacy-policy.html#grievance">Grievance officer</a>
+      </div></div>
+    </div>
+    <div class="foot__close">
+      <h2>Technology built to be accountable.</h2>
+    </div>
+    <div class="foot__bot">
+      <span>&copy; 2026 Reconciler AI Private Limited &middot; Ghaziabad, India &middot; CIN U62091UP2026PTC240874</span>
+      <nav>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-use.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/site.js" defer></script>
+<script src="../js/tools.js" defer></script>
+<script>
+(function(){"use strict";var R=window.RT;
+var DATA=[{"old": "192", "name": "Salary", "payee": "Individual", "rate": "Slab", "rateNote": "Average rate on estimated income", "threshold": "Above the basic exemption limit", "parent": "392", "group": "salary", "note": "Employer must consider the employee's regime election. Form 138 replaces Form 24Q."}, {"old": "192A", "name": "Premature withdrawal from EPF", "payee": "Individual", "rate": "10%", "rateNote": "20% without PAN", "threshold": "₹50,000", "parent": "392", "group": "salary", "note": "Applies only where service is under five years."}, {"old": "193", "name": "Interest on securities", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹10,000", "parent": "393", "group": "interest", "note": "Listed debentures in demat form are outside this."}, {"old": "194", "name": "Dividend", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹10,000", "parent": "393", "group": "interest", "note": ""}, {"old": "194A", "name": "Interest — banks, post office, co-operative society", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹50,000 · ₹1,00,000 for senior citizens", "parent": "393", "group": "interest", "note": "Threshold is per branch for banks not on core banking."}, {"old": "194A", "name": "Interest — other than from banks", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹10,000", "parent": "393", "group": "interest", "note": "Covers loans from private parties and inter-corporate deposits."}, {"old": "194B", "name": "Winnings from lottery, crossword, card games", "payee": "Any", "rate": "30%", "rateNote": "No surcharge or cess for residents", "threshold": "₹10,000 per transaction", "parent": "393", "group": "other", "note": "Since Oct 2024 the threshold applies per transaction, not to the annual aggregate."}, {"old": "194BA", "name": "Winnings from online games", "payee": "Any", "rate": "30%", "rateNote": "On net winnings", "threshold": "No threshold", "parent": "393", "group": "other", "note": ""}, {"old": "194BB", "name": "Winnings from horse races", "payee": "Any", "rate": "30%", "rateNote": "", "threshold": "₹10,000 per transaction", "parent": "393", "group": "other", "note": ""}, {"old": "194C", "name": "Payment to contractor — individual or HUF", "payee": "Resident", "rate": "1%", "rateNote": "20% without PAN", "threshold": "₹30,000 single · ₹1,00,000 aggregate", "parent": "393", "group": "contract", "note": "ITD example: quote Section 393(1), Table Sl. No. 6(i) for post-April 2026 transactions."}, {"old": "194C", "name": "Payment to contractor — company, firm, LLP", "payee": "Resident", "rate": "2%", "rateNote": "20% without PAN", "threshold": "₹30,000 single · ₹1,00,000 aggregate", "parent": "393", "group": "contract", "note": "No TDS on transport contractors with 10 or fewer goods carriages who furnish a declaration and PAN."}, {"old": "194D", "name": "Insurance commission", "payee": "Resident", "rate": "5%", "rateNote": "2% for companies", "threshold": "₹20,000", "parent": "393", "group": "commission", "note": "Threshold raised from ₹15,000 by the Finance Act 2025."}, {"old": "194DA", "name": "Payment under a life insurance policy", "payee": "Resident", "rate": "2%", "rateNote": "On the income component only", "threshold": "₹1,00,000", "parent": "393", "group": "other", "note": ""}, {"old": "194EE", "name": "Payment under National Savings Scheme", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹2,500", "parent": "393", "group": "other", "note": ""}, {"old": "194G", "name": "Commission on sale of lottery tickets", "payee": "Any", "rate": "2%", "rateNote": "", "threshold": "₹20,000", "parent": "393", "group": "commission", "note": ""}, {"old": "194H", "name": "Commission or brokerage", "payee": "Resident", "rate": "5%", "rateNote": "", "threshold": "₹20,000", "parent": "393", "group": "commission", "note": "Threshold raised from ₹15,000 by the Finance Act 2025."}, {"old": "194I(a)", "name": "Rent — plant, machinery, equipment", "payee": "Resident", "rate": "2%", "rateNote": "", "threshold": "₹6,00,000 per year", "parent": "393", "group": "rent", "note": "Threshold raised from ₹2,40,000 to ₹6,00,000 with effect from FY 2025-26."}, {"old": "194I(b)", "name": "Rent — land, building, furniture, fittings", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹6,00,000 per year", "parent": "393", "group": "rent", "note": "Threshold raised from ₹2,40,000 to ₹6,00,000 with effect from FY 2025-26."}, {"old": "194IA", "name": "Purchase of immovable property", "payee": "Resident", "rate": "1%", "rateNote": "On the higher of consideration or stamp duty value", "threshold": "₹50,00,000", "parent": "393", "group": "property", "note": "Deposit within 30 days of the end of the month, not the 7th. No TAN needed."}, {"old": "194IB", "name": "Rent by individual or HUF not under audit", "payee": "Resident", "rate": "2%", "rateNote": "Reduced from 5% in Oct 2024", "threshold": "₹50,000 per month", "parent": "393", "group": "rent", "note": "Deducted once a year, or on vacating. No TAN needed."}, {"old": "194IC", "name": "Payment under a joint development agreement", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "No threshold", "parent": "393", "group": "property", "note": ""}, {"old": "194J", "name": "Professional fees", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹50,000", "parent": "393", "group": "professional", "note": "Threshold raised from ₹30,000 by the Finance Act 2025."}, {"old": "194J", "name": "Technical services, royalty for film distribution, call centre", "payee": "Resident", "rate": "2%", "rateNote": "", "threshold": "₹50,000", "parent": "393", "group": "professional", "note": "The lower 2% rate is the most commonly missed distinction in this section."}, {"old": "194J", "name": "Director's fees not taxable as salary", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "No threshold", "parent": "393", "group": "professional", "note": "Sitting fees and commission to a non-executive director. No threshold at all."}, {"old": "194K", "name": "Income from mutual fund units", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹10,000", "parent": "393", "group": "interest", "note": ""}, {"old": "194LA", "name": "Compensation on compulsory acquisition", "payee": "Resident", "rate": "10%", "rateNote": "", "threshold": "₹5,00,000", "parent": "393", "group": "property", "note": ""}, {"old": "194M", "name": "Payment by individual or HUF not under audit", "payee": "Resident", "rate": "2%", "rateNote": "Contract, commission or professional fees", "threshold": "₹50,00,000", "parent": "393", "group": "other", "note": "For those who do not need to deduct under 194C, 194H or 194J. No TAN needed."}, {"old": "194N", "name": "Cash withdrawal from bank", "payee": "Any", "rate": "2%", "rateNote": "5% if returns not filed for 3 years", "threshold": "₹1,00,00,000", "parent": "393", "group": "other", "note": "₹3 crore for co-operative societies."}, {"old": "194O", "name": "Payment by an e-commerce operator to a seller", "payee": "Resident", "rate": "0.1%", "rateNote": "Reduced from 1% in Oct 2024", "threshold": "₹5,00,000 per seller", "parent": "393", "group": "other", "note": ""}, {"old": "194Q", "name": "Purchase of goods", "payee": "Resident", "rate": "0.1%", "rateNote": "On value above the threshold", "threshold": "₹50,00,000 aggregate", "parent": "393", "group": "other", "note": "Applies where the buyer's turnover exceeded ₹10 crore last year. If both 194Q and 206C(1H) could apply, 194Q prevails."}, {"old": "194R", "name": "Benefit or perquisite from business or profession", "payee": "Resident", "rate": "10%", "rateNote": "On fair market value", "threshold": "₹20,000", "parent": "393", "group": "other", "note": "Covers free samples, sponsored trips and gifts to distributors. Frequently missed."}, {"old": "194S", "name": "Transfer of virtual digital assets", "payee": "Resident", "rate": "1%", "rateNote": "", "threshold": "₹50,000 for specified persons, else ₹10,000", "parent": "393", "group": "other", "note": ""}, {"old": "194T", "name": "Payment to a partner by a firm", "payee": "Resident", "rate": "10%", "rateNote": "Salary, remuneration, commission, bonus or interest", "threshold": "₹20,000 per partner per year", "parent": "393", "group": "other", "note": "Introduced by the Finance Act 2024 with effect from 1 April 2025. New and widely missed."}, {"old": "195", "name": "Payment to a non-resident", "payee": "Non-resident", "rate": "Varies", "rateNote": "As per the Act or the applicable treaty, whichever is lower", "threshold": "No threshold", "parent": "393", "group": "nonresident", "note": "Form 15CA and 15CB apply. Reported on Form 144, which replaces Form 27Q."}, {"old": "206C(1H)", "name": "Sale of goods", "payee": "Resident", "rate": "0.1%", "rateNote": "Collected by the seller", "threshold": "₹50,00,000 aggregate", "parent": "394", "group": "tcs", "note": "Does not apply where the buyer has already deducted under 194Q."}, {"old": "206C(1)", "name": "Sale of scrap", "payee": "Any", "rate": "1%", "rateNote": "", "threshold": "No threshold", "parent": "394", "group": "tcs", "note": ""}, {"old": "206C(1G)", "name": "Overseas tour package, LRS remittance", "payee": "Any", "rate": "5%", "rateNote": "20% above ₹10,00,000 for tour packages", "threshold": "₹10,00,000", "parent": "394", "group": "tcs", "note": "Nil on the first ₹10,00,000 of LRS remittance for education funded by a loan."}];
+var q="",group="all";
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function card(d){
+  var h='<div class="tfi"><div class="tfi-top"><div>'+
+    '<h3>'+esc(d.name)+'</h3>'+
+    '<span class="old">Was Section '+esc(d.old)+' \u00B7 '+esc(d.payee)+'</span>'+
+    '</div><div class="tfi-rate">'+esc(d.rate)+'</div></div>';
+  h+='<div class="tfi-meta">'+
+    '<div><span class="k">Report under</span><span class="v mono">Section '+esc(d.parent)+'</span></div>'+
+    '<div><span class="k">Threshold</span><span class="v">'+esc(d.threshold)+'</span></div>';
+  if(d.rateNote)h+='<div><span class="k">Rate note</span><span class="v">'+esc(d.rateNote)+'</span></div>';
+  h+='</div>';
+  if(d.note)h+='<p style="font-size:.85rem;line-height:1.6;color:var(--bone-3);margin-top:14px">'+esc(d.note)+'</p>';
+  h+='</div>';
+  return h;
+}
+
+function render(){
+  var t=q.toLowerCase().trim();
+  var out=DATA.filter(function(d){
+    if(group!=="all"&&d.group!==group)return false;
+    if(!t)return true;
+    return (d.name+" "+d.old+" "+d.payee+" "+d.threshold+" "+(d.note||"")+" "+d.parent)
+      .toLowerCase().indexOf(t)!==-1;
+  });
+  R.el("count").textContent=out.length+(out.length===1?" match":" matches");
+  R.setHTML("results",out.length
+    ? out.map(card).join("")
+    : '<div class="tnores">Nothing matched that. Try a payment type such as <strong>rent</strong> or <strong>commission</strong>, or an old section number such as <strong>194J</strong>.</div>');
+}
+
+R.el("q").addEventListener("input",function(){q=this.value;render();});
+R.el("chips").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){
+    x.setAttribute("aria-pressed",String(x===b));});
+  group=b.dataset.g;render();});
+render();})();
+</script>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice">
+  <p>We use only what is needed to run this site, plus anonymous usage counts if you allow them. Declining changes nothing else. <a href="../privacy-policy.html">Privacy Policy</a></p>
+  <div class="cookie__a">
+    <button class="navbtn ghost" id="ckNo" type="button">Decline</button>
+    <button class="navbtn" id="ckYes" type="button">Allow</button>
+  </div>
+</div>
+<script>
+(function(){
+  var body=document.body,nav=document.getElementById('nav');
+  var onS=function(){ if(nav) nav.classList.toggle('stuck', scrollY>8); };
+  onS(); addEventListener('scroll',onS,{passive:true});
+  var b=document.getElementById('burger');
+  if(b){
+    b.addEventListener('click',function(){var o=body.classList.toggle('menu');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+    document.addEventListener('click',function(e){if(body.classList.contains('menu')&&e.target.closest&&e.target.closest('.sheet a')){body.classList.remove('menu');b.setAttribute('aria-expanded','false');}});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&body.classList.contains('menu')){body.classList.remove('menu');b.setAttribute('aria-expanded','false');b.focus();}});
+  }
+  var bar=document.getElementById('cookie');
+  if(bar){
+    var K='rai-consent',st=null;try{st=localStorage.getItem(K);}catch(e){}
+    var close=function(v){bar.classList.remove('up');try{localStorage.setItem(K,v);}catch(e){}};
+    if(!st) setTimeout(function(){bar.classList.add('up');},1400);
+    var y=document.getElementById('ckYes'),n=document.getElementById('ckNo');
+    if(y)y.addEventListener('click',function(){close('yes');});
+    if(n)n.addEventListener('click',function(){close('no');});
+  }
+})();
+</script>
+<script>
+(function(){
+  var item=document.querySelector('.nav__mid .navitem'); if(!item) return;
+  var top=item.querySelector('.navtop'); if(!top) return;
+  top.setAttribute('aria-haspopup','true'); top.setAttribute('aria-expanded','false');
+  var open=function(v){ item.classList.toggle('open',v); top.setAttribute('aria-expanded',String(v)); };
+  top.addEventListener('click',function(e){ e.preventDefault(); open(!item.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!item.contains(e.target)) open(false); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'){ open(false); top.blur(); } });
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen={};
+  document.addEventListener('mouseover',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(!a) return;
+    var h=a.getAttribute('href'); if(!h||h.charAt(0)==='#'||seen[h]||/^https?:/.test(h)) return;
+    seen[h]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=h; document.head.appendChild(l);
+  },{passive:true});
+  if(reduce) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(!a) return;
+    if(a.target||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    var h=a.getAttribute('href'); if(!h||/^https?:/.test(h)) return;
+    e.preventDefault(); document.body.classList.add('leaving');
+    setTimeout(function(){ location.href=h; },150);
+  });
+  addEventListener('pageshow',function(){ document.body.classList.remove('leaving'); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('btnCalc')||document.querySelector('.tgo');
+  var out=document.getElementById('out')||document.getElementById('results');
+  if(!btn||!out) return;
+  btn.addEventListener('click',function(){
+    setTimeout(function(){
+      if(innerWidth>900) return;
+      var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var y=out.getBoundingClientRect().top+scrollY-90;
+      scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+      out.setAttribute('tabindex','-1'); out.focus({preventScroll:true});
+    },120);
+  });
+})();
+</script>
+<script src="../js/nav-dock.js" defer></script>
+</body>
+</html>

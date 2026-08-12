@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free TDS interest calculator for FY 2026-27. Enter three dates and get both limbs of Section 201(1A) interest, 1% for late deduction and 1.5% for late deposit, plus the Rs 200 per day Section 234E fee and the correct deposit due date.">
+<title>TDS Interest &amp; Late Fee Calculator FY 2026-27 | Reconciler AI</title>
+<meta name="theme-color" content="#12372F">
+<link rel="canonical" href="https://www.reconcilerai.com/tools/tds-interest-calculator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="keywords" content="tds interest calculator, tds late payment interest calculator, 234e late fee calculator, tds interest 1.5 percent, section 201 1a interest calculator, tds due date calculator, form 140 form 138 tds">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="../assets/favicon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../css/paper.css" />
+<link rel="stylesheet" href="../css/nav-dock.css" />
+<link rel="stylesheet" href="../css/tools.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TDS Interest and Late Fee Calculator",
+      "url": "https://www.reconcilerai.com/tools/tds-interest-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculates interest on late deduction and late deposit of TDS under Section 201(1A), the late filing fee under Section 234E, and the applicable deposit and return due dates for FY 2026-27.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Reconciler AI",
+        "url": "https://www.reconcilerai.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.reconcilerai.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free tools",
+          "item": "https://www.reconcilerai.com/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TDS Interest Calculator",
+          "item": "https://www.reconcilerai.com/tools/tds-interest-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the interest rate on late payment of TDS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two different rates apply under Section 201(1A), and both can apply to the same transaction. Failure to deduct on time attracts 1% per month from the date the tax was deductible to the date it was actually deducted. Failure to deposit tax that was deducted attracts 1.5% per month from the date of deduction to the date of deposit. Any part of a month counts as a full month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does one day of delay cost two months of interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because interest runs from the date of deduction rather than from the due date, and part of a month counts as a whole month. Tax deducted on 25 June is due by 7 July. Deposit it on 8 July and interest runs across both June and July, giving two months at 1.5%, or 3% of the tax. Depositing on 7 July costs nothing at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the due date for depositing TDS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For deductions made from April to February, the 7th of the following month. For deductions made in March, 30 April. Different rules applied to property and rent deductions by individuals under the old Sections 194-IA, 194-IB and 194M, where the deadline was 30 days from the end of the month of deduction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the Section 234E late filing fee calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two hundred rupees for every day the quarterly return is late, running from the day after the due date until the return is actually filed. The fee cannot exceed the total TDS reported in that return. It is a fee rather than a penalty, so it cannot be waived on reasonable cause and must be paid before the return can be filed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the new TDS section numbers for FY 2026-27?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Income-tax Act 2025 replaced the 1961 Act from 1 April 2026. Salary TDS, previously Section 192, is now Section 392. The whole 194-series is consolidated into Section 393 with numeric payment codes. TCS moves to Section 394. The Income Tax Department has confirmed that quoting old section numbers such as 194C or 194J for post-April transactions can produce system-level validation errors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Act applies if I credited in March but paid in April?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1961 Act. The test is the earlier of credit or payment, not the date you deposit the tax. If you credited the party on 28 March 2026 and paid on 5 April 2026, the earlier event falls in March, so the old section codes and old forms apply even though the challan is deposited in April."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Section 201(1A) interest be waived?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The interest is compensatory and mandatory, so reasonable cause is not a defence. It must also be paid before the quarterly return is filed, since the return will not validate otherwise. Separately, a penalty of Rs 10,000 to Rs 1,00,000 under Section 271H may apply where a return remains unfiled beyond a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I never deducted TDS at all?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beyond the 1% monthly interest, 30% of the expenditure is disallowed under the provision corresponding to Section 40(a)(ia), which raises taxable profit. The disallowance reverses in the year the TDS is eventually deposited. If the payee has already included the amount in their return and paid tax on it, the deductor is not treated as an assessee in default, but interest still runs until the date the payee filed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-accent="cyan" data-dock="on">
+<a href="#tool" class="skip">Skip to calculator</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-mark" viewBox="0 0 600.000000 584.000000"><g transform="translate(0.000000,584.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M2640 5409 c-178 -30 -245 -43 -334 -65 -102 -26 -305 -96 -341 -118 -11 -7 -60 -31 -110 -52 -148 -66 -281 -148 -467 -291 -31 -23 -60 -43 -65 -43 -15 0 -344 -333 -361 -365 -8 -16 -39 -60 -68 -96 -75 -95 -153 -218 -213 -339 -29 -58 -56 -112 -62 -120 -17 -28 -39 -82 -39 -96 0 -8 -4 -14 -10 -14 -5 0 -10 -9 -10 -20 0 -11 -9 -43 -20 -72 -29 -76 -76 -263 -100 -402 -32 -186 -51 -166 160 -166 99 0 180 4 180 9 0 22 31 185 37 195 4 6 6 23 4 38 -1 16 2 28 9 28 6 0 10 8 9 18 -1 9 1 24 4 32 4 8 23 64 43 125 182 552 634 1041 1189 1283 110 49 246 97 300 107 22 4 45 11 50 15 15 12 205 50 302 60 111 12 103 -3 103 191 0 185 -4 188 -190 158z"/><path d="M3180 5246 c0 -174 0 -174 68 -181 102 -10 293 -45 327 -60 17 -8 66 -23 110 -35 643 -172 1248 -759 1451 -1410 9 -30 21 -60 25 -66 5 -6 6 -14 2 -17 -3 -4 0 -13 7 -22 7 -8 9 -15 6 -15 -4 0 -2 -8 3 -18 5 -10 17 -61 25 -113 9 -52 19 -109 22 -127 5 -32 5 -32 182 -30 202 3 196 -6 146 247 -62 312 -154 543 -332 834 -23 37 -42 72 -42 77 0 6 -4 10 -8 10 -11 0 -132 155 -132 169 0 12 -339 351 -351 351 -6 0 -57 36 -114 80 -128 97 -302 203 -421 255 -49 22 -91 42 -94 45 -8 9 -154 64 -260 98 -162 52 -437 102 -560 102 -60 0 -60 0 -60 -174z"/><path d="M3454 4152 c-186 -191 -395 -404 -463 -474 -69 -71 -128 -128 -131 -128 -7 0 -65 49 -182 150 -31 28 -59 50 -63 50 -13 0 -285 -270 -293 -290 -4 -10 603 -614 621 -618 7 -1 46 32 87 75 40 43 197 202 347 353 150 152 273 281 273 287 0 6 6 13 13 15 6 2 130 122 273 268 l261 265 -91 89 c-50 49 -141 138 -202 197 l-111 108 -339 -347z"/><path d="M1843 4110 c-161 -38 -195 -211 -62 -317 23 -18 51 -33 63 -33 12 0 143 -1 291 -2 l270 -1 104 106 c121 123 95 125 246 -18 98 -94 99 -94 116 -63 7 12 77 87 156 166 79 79 142 149 140 155 -4 14 -1268 21 -1324 7z"/><path d="M1795 3563 c-147 -77 -128 -279 30 -322 43 -12 495 -16 495 -4 0 3 -48 52 -107 108 -106 102 -106 102 -60 149 26 26 47 51 47 57 0 5 7 9 15 9 8 0 15 5 15 10 0 18 -399 12 -435 -7z"/><path d="M3733 3416 c-90 -90 -163 -169 -163 -175 0 -15 737 -16 777 0 109 41 147 171 77 264 -55 71 -70 75 -316 74 l-213 0 -162 -163z"/><path d="M1805 3053 c-147 -77 -152 -250 -9 -323 37 -19 60 -20 536 -20 274 0 498 3 498 8 0 4 -79 85 -177 180 l-178 172 -320 0 c-271 -1 -325 -3 -350 -17z"/><path d="M3272 2921 c-228 -232 -322 -330 -322 -336 0 -3 157 -5 349 -5 223 0 352 -4 356 -10 15 -25 85 -10 138 29 105 78 195 101 393 101 109 0 134 3 171 21 140 68 144 223 8 313 -39 26 -39 26 -500 24 l-460 -1 -133 -136z"/><path d="M420 2713 c0 -161 142 -733 189 -762 5 -4 18 -29 29 -58 94 -249 466 -728 688 -887 23 -17 85 -64 138 -104 233 -178 574 -341 851 -407 198 -47 492 -91 508 -76 4 4 6 86 5 181 l-3 174 -130 17 c-138 18 -234 36 -250 49 -5 4 -35 13 -65 20 -153 35 -418 144 -541 223 -58 37 -77 88 -48 123 6 8 9 25 7 39 -3 14 -2 25 2 25 4 0 10 10 14 23 37 151 246 225 536 193 435 -50 453 -51 587 -38 352 33 660 172 1225 554 128 86 283 182 343 213 144 74 185 115 185 186 0 57 -55 129 -98 129 -11 0 -22 6 -25 13 -5 16 -274 17 -308 0 -13 -6 -46 -16 -74 -23 -74 -17 -230 -76 -316 -121 -77 -40 -77 -40 -75 -122 2 -124 -45 -210 -154 -285 -194 -135 -457 -145 -885 -35 -150 39 -196 47 -276 47 -104 1 -102 9 10 36 65 15 324 8 416 -11 117 -26 427 -17 512 14 178 64 265 192 195 286 -41 56 -64 60 -337 58 -291 -2 -300 0 -670 90 -601 148 -1119 -92 -1405 -650 -26 -49 -50 -90 -55 -90 -40 -5 -222 377 -281 588 -16 55 -32 103 -37 106 -5 4 -7 17 -6 30 2 13 0 29 -4 35 -4 7 -15 68 -24 138 l-18 126 -177 0 c-178 0 -178 0 -178 -47z"/><path d="M5235 2748 c-3 -11 -23 -131 -42 -265 -3 -18 -9 -33 -14 -33 -5 0 -6 -7 -3 -15 4 -8 3 -23 -2 -32 -4 -10 -8 -20 -9 -23 -1 -3 -4 -12 -8 -20 -3 -8 -15 -46 -27 -85 -212 -675 -814 -1242 -1505 -1416 -27 -6 -55 -16 -60 -20 -13 -10 -156 -36 -281 -52 l-99 -12 -3 -178 c-3 -205 -21 -184 146 -167 275 30 512 93 720 191 57 27 109 49 115 49 25 1 223 119 343 205 69 50 144 103 167 120 50 35 329 313 354 352 9 15 42 60 73 98 264 331 453 811 485 1233 l6 82 -176 0 c-132 0 -177 -3 -180 -12z"/></g></symbol></svg>
+
+
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="lockup" href="../index.html" aria-label="Reconciler AI — home">
+      <img class="logo-img" src="../assets/logo.png" alt="Reconciler AI" width="35" height="34" />
+      <span class="wordmark">Reconciler <span class="ai">AI</span></span>
+    </a>
+    <div class="nav__mid">
+      <div class="navitem">
+        <a class="navtop" href="../software.html">Services
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5l3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="submenu">
+          <a href="../software.html">Custom Software Development<span>Systems built to a written specification</span></a>
+          <a href="../social.html">Social Media Management<span>Institutional communications, run to a cycle</span></a>
+        </div>
+      </div>
+      <a href="../reconciler.html">Reconciler AI</a>
+      <a href="../tools/index.html" class="on" aria-current="page">Tools</a>
+      <a href="../company.html">Company</a>
+    </div>
+    <div class="nav__cta">
+      <a class="linkcta" href="../index.html#contact">Contact</a>
+      <a class="navbtn" href="../index.html#contact">Start a Project
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="railnav" aria-label="Primary (docked)">
+  <img class="railnav__mk" src="../assets/logo.png" alt="" width="26" height="25" />
+  <a href="../index.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Home</a>
+  <a href="../software.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Software</a>
+  <a href="../social.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg>Social</a>
+  <a href="../reconciler.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/></svg>Reconciler AI</a>
+  <a href="../tools/index.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Tools</a>
+  <a href="../company.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V6.5L12 4l7 2.5V20M9.5 20v-4h5v4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Company</a>
+  <a class="railnav__cta" href="../index.html#contact">Start a Project</a>
+</nav>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="../software.html">Services</a>
+  <a class="sub" href="../software.html">Custom Software Development</a>
+  <a class="sub" href="../social.html">Social Media Management</a>
+  <a href="../reconciler.html">Reconciler AI</a>
+  <a href="../tools/index.html">Tools</a>
+  <a href="../company.html">Company</a>
+  <a href="../index.html#contact">Contact</a>
+  <a class="navbtn" href="../index.html#contact">Start a Project</a>
+</nav>
+
+
+
+<main class="pt">
+
+<section class="phero"><div class="wrap">
+  <nav class="tcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Free tools</a><span class="sep" aria-hidden="true">/</span><span>TDS interest</span></nav>
+  <span class="eyebrow rv" style="margin-bottom:20px">Income tax · Sections 201(1A) &amp; 234E</span>
+  <h1 class="h-lg rv" data-d="1">TDS interest, <span class="ser">to the day.</span></h1>
+  <p class="lead rv" data-d="2">Enter three dates and both interest limbs are worked out for you — 1% for late deduction, 1.5% for late deposit — using the calendar-month convention the department applies, where a single day late costs two months.</p>
+  <div class="tflag rv" data-d="3">
+    <span class="ic" aria-hidden="true">◆</span>
+    <div><strong>New section numbers from 1 April 2026:</strong> the Income-tax Act 2025 folds the old 194-series into <strong>Section 393</strong>, with salary under <strong>Section 392</strong> and TCS under 394. The Income Tax Department has confirmed that quoting 194C or 194J on a post-April transaction can trigger validation errors. Use the <a href="tds-section-finder.html">section finder</a> to map yours.</div>
+  
+</div>
+</div></section>
+
+<section class="sec-sm" id="tool"><div class="wrap">
+  <div class="tgrid" id="tds">
+
+    <div class="tpanel rv-s">
+      <div class="thead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><div><h2>Default Details</h2><span class="rule"></span></div></div>
+
+      <div class="tf">
+        <label for="tdsAmt">TDS amount (₹)</label>
+        <div class="tpre"><span>₹</span><input class="fin" type="number" id="tdsAmt" placeholder="e.g. 50000" min="0" step="1" inputmode="decimal"></div>
+      </div>
+
+      <div class="tf">
+        <label for="deductibleDate">1 · Date tax became deductible</label>
+        <input class="fin" type="date" id="deductibleDate">
+        <span class="thint">Whichever of credit to the party or actual payment came first.</span>
+      </div>
+
+      <div class="tf">
+        <label class="tchk"><input type="checkbox" id="neverDeducted"><span>Tax was never deducted at all</span></label>
+      </div>
+
+      <div class="tf" id="deductWrap">
+        <label for="deductDate">2 · Date tax was actually deducted</label>
+        <input class="fin" type="date" id="deductDate">
+        <span class="thint">Same as date 1 if you deducted on time — the 1% limb then falls away by itself.</span>
+      </div>
+
+      <div class="tf" id="depositWrap">
+        <label for="depositDate">3 · Date of deposit (challan date)</label>
+        <input class="fin" type="date" id="depositDate">
+      </div>
+
+      <div class="tf">
+        <label class="tchk"><input type="checkbox" id="wantFee"><span>Also calculate the Section 234E late filing fee</span></label>
+      </div>
+
+      <div class="tf" id="feeWrap" hidden>
+        <label for="filingDate">Date the quarterly return was filed</label>
+        <input class="fin" type="date" id="filingDate">
+        <span class="thint">Leave as today if the return is still pending.</span>
+      </div>
+
+      <button class="tgo" type="button" id="btnCalc">Calculate Interest &amp; Fee</button>
+    </div>
+
+    <div class="tpanel rv-s" data-d="1">
+      <div class="thead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><div><h2>Results</h2><span class="rule"></span></div></div>
+      <div id="out"><div class="tempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><p>Enter the TDS amount and dates, then click <strong>Calculate Interest &amp; Fee</strong>.</p></div></div>
+    </div>
+
+  </div>
+
+    <div class="tmeta">
+      <div class="tmeta__c"><span class="tmeta__k">Last reviewed</span><div class="tmeta__v"><strong>August 2026</strong> &middot; checked against the rates and thresholds in force for FY 2026-27.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Methodology</span><div class="tmeta__v">Interest is computed under Section 201(1A) &mdash; 1% per month for failure to deduct and 1.5% per month for failure to pay after deduction &mdash; counted on part months as full months. The late-filing fee applies under Section 234E at &#8377;200 per day, capped at the TDS amount.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Source</span><div class="tmeta__v">Income-tax Act, 1961 &mdash; Sections 201(1A) and 234E.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Disclaimer</span><div class="tmeta__v">This calculator is provided for guidance and runs entirely in your browser &mdash; nothing you enter is transmitted to us. It is not tax, legal or accounting advice, and it does not replace the judgement of the professional signing off a return. Verify against the current law before relying on a figure.</div></div>
+      <div class="tmeta__c"><span class="tmeta__k">Related tools</span><div class="trel"><a href="tds-section-finder.html">TDS section finder</a><a href="msme-interest-calculator.html">MSME interest</a><a href="index.html">All calculators</a></div></div>
+    </div>
+</div></section>
+
+<section class="sec-sm"><div class="wrap">
+  <h2 class="h-md rv" style="margin-bottom:14px">Why there is one form here, not two modes</h2>
+  <p class="tlede rv" data-d="1">Late deduction and late deposit are two independent failures. They can happen separately or together, so asking you to choose between them was the wrong question — and it made under-reporting easy.</p>
+  <div class="tprose rv" data-d="2">
+    <p>The three dates you enter fully describe what happened, and each limb switches itself on only if its own condition is met:</p>
+    <div class="tform">Deducted later than it was deductible   →  1%   limb applies
+Deposited later than the due date       →  1.5% limb applies
+Both late                               →  both apply, and they stack
+Neither late                            →  nothing payable</div>
+    <p>If you deducted on time, set dates 1 and 2 to the same day and the 1% limb computes to nil on its own. Nothing to select, and no way to pick the wrong mode and understate what you owe.</p>
+
+    <h3>Rule one — part of a month is a whole month</h3>
+    <p>Interest is not pro-rated by days. The department counts calendar months from the month of deduction to the month of deposit, both inclusive. Tax deducted on 25 June and deposited on 8 July touches two calendar months, so two months of interest apply even though the delay was a single day past the deadline.</p>
+
+    <h3>Rule two — interest runs from deduction, not from the due date</h3>
+    <p>Once you miss the deadline, interest is computed from the date you deducted the tax, not from the date it fell due. There is no partial relief for being nearly on time.</p>
+    <div class="tform">Deposited on or before the due date  →  no interest at all
+Deposited one day after             →  interest from the deduction date,
+                                        counted in whole calendar months</div>
+    <p>On ₹50,000 deducted 25 June, depositing on 7 July costs nothing. Depositing on 8 July costs ₹1,500. That cliff edge is the single most expensive detail in TDS compliance.</p>
+
+    <h3>Due dates</h3>
+    <ul>
+      <li><strong>Deposit:</strong> 7th of the following month for April to February deductions; 30 April for March deductions.</li>
+      <li><strong>Returns:</strong> 31 July, 31 October, 31 January and 31 May for Q1 to Q4 respectively.</li>
+      <li><strong>Certificates:</strong> within 15 days of the return due date.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec-sm"><div class="wrap">
+  <h2 class="h-md rv" style="margin-bottom:14px">What each default costs</h2>
+  <div class="tscroll rv" data-d="1"><table class="dtable">
+    <thead><tr><th>Default</th><th>Charge</th><th>Period it runs for</th></tr></thead>
+    <tbody>
+      <tr><td>Failure to deduct</td><td>1% per month</td><td>Date tax was deductible → date of actual deduction</td></tr>
+      <tr><td>Failure to deposit</td><td>1.5% per month</td><td>Date of deduction → date of deposit</td></tr>
+      <tr><td>Late return filing</td><td>₹200 per day</td><td>Day after the return due date, capped at the TDS in that return</td></tr>
+      <tr><td>Return unfiled beyond a year</td><td>₹10,000 – ₹1,00,000</td><td>Penalty, in addition to the fee above</td></tr>
+      <tr><td>Non-deduction on an expense</td><td>30% disallowed</td><td>Reversed in the year the TDS is finally deposited</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="h-md rv" style="font-size:1.15rem;margin:36px 0 16px">Return forms and due dates</h3>
+  <div class="tscroll rv"><table class="dtable">
+    <thead><tr><th>Reports</th><th>Old form</th><th>New form</th><th>Quarter</th><th>Due date</th></tr></thead>
+    <tbody>
+      <tr><td>TDS on salary</td><td>24Q</td><td>Form 138</td><td>Q1 · Apr–Jun</td><td>31 July</td></tr>
+      <tr><td>TDS, non-salary residents</td><td>26Q</td><td>Form 140</td><td>Q2 · Jul–Sep</td><td>31 October</td></tr>
+      <tr><td>TDS, non-residents</td><td>27Q</td><td>Form 144</td><td>Q3 · Oct–Dec</td><td>31 January</td></tr>
+      <tr><td>TCS</td><td>27EQ</td><td>Form 143</td><td>Q4 · Jan–Mar</td><td>31 May</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tlede rv" style="margin-bottom:0">Old forms remain correct for any transaction where the earlier of credit or payment fell on or before 31 March 2026, so you will be filing on both sets for several quarters yet.</p>
+</div></section>
+
+<section class="sec-sm"><div class="wrap">
+  <h2 class="h-md rv" style="margin-bottom:26px">Questions people ask</h2>
+  <div class="rv" data-d="1"><div class="tfaq"><details><summary>What is the interest rate on late payment of TDS?</summary><div class="b"><p>Two different rates apply under Section 201(1A), and both can apply to the same transaction. Failure to deduct on time attracts 1% per month from the date the tax was deductible to the date it was actually deducted. Failure to deposit tax that was deducted attracts 1.5% per month from the date of deduction to the date of deposit. Any part of a month counts as a full month.</p></div></details><details><summary>Why does one day of delay cost two months of interest?</summary><div class="b"><p>Because interest runs from the date of deduction rather than from the due date, and part of a month counts as a whole month. Tax deducted on 25 June is due by 7 July. Deposit it on 8 July and interest runs across both June and July, giving two months at 1.5%, or 3% of the tax. Depositing on 7 July costs nothing at all.</p></div></details><details><summary>What is the due date for depositing TDS?</summary><div class="b"><p>For deductions made from April to February, the 7th of the following month. For deductions made in March, 30 April. Different rules applied to property and rent deductions by individuals under the old Sections 194-IA, 194-IB and 194M, where the deadline was 30 days from the end of the month of deduction.</p></div></details><details><summary>How is the Section 234E late filing fee calculated?</summary><div class="b"><p>Two hundred rupees for every day the quarterly return is late, running from the day after the due date until the return is actually filed. The fee cannot exceed the total TDS reported in that return. It is a fee rather than a penalty, so it cannot be waived on reasonable cause and must be paid before the return can be filed.</p></div></details><details><summary>What are the new TDS section numbers for FY 2026-27?</summary><div class="b"><p>The Income-tax Act 2025 replaced the 1961 Act from 1 April 2026. Salary TDS, previously Section 192, is now Section 392. The whole 194-series is consolidated into Section 393 with numeric payment codes. TCS moves to Section 394. The Income Tax Department has confirmed that quoting old section numbers such as 194C or 194J for post-April transactions can produce system-level validation errors.</p></div></details><details><summary>Which Act applies if I credited in March but paid in April?</summary><div class="b"><p>The 1961 Act. The test is the earlier of credit or payment, not the date you deposit the tax. If you credited the party on 28 March 2026 and paid on 5 April 2026, the earlier event falls in March, so the old section codes and old forms apply even though the challan is deposited in April.</p></div></details><details><summary>Can Section 201(1A) interest be waived?</summary><div class="b"><p>No. The interest is compensatory and mandatory, so reasonable cause is not a defence. It must also be paid before the quarterly return is filed, since the return will not validate otherwise. Separately, a penalty of Rs 10,000 to Rs 1,00,000 under Section 271H may apply where a return remains unfiled beyond a year.</p></div></details><details><summary>What happens if I never deducted TDS at all?</summary><div class="b"><p>Beyond the 1% monthly interest, 30% of the expenditure is disallowed under the provision corresponding to Section 40(a)(ia), which raises taxable profit. The disallowance reverses in the year the TDS is eventually deposited. If the payee has already included the amount in their return and paid tax on it, the deductor is not treated as an assessee in default, but interest still runs until the date the payee filed.</p></div></details></div></div>
+</div></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__b">
+        <a class="lockup" href="../index.html">
+          <img class="logo-img logo-img--sm" src="../assets/logo.png" alt="" width="31" height="30" />
+          <span class="wordmark">Reconciler <span class="ai">AI</span></span>
+        </a>
+        <p>Technology built for institutions &mdash; and built to be checked against what was promised.</p>
+      </div>
+      <div><h5>Services</h5><div class="foot__col">
+        <a href="../software.html">Custom Software</a>
+        <a href="../social.html">Social Media Management</a>
+        <a href="../reconciler.html">Reconciler AI</a>
+      </div></div>
+      <div><h5>Resources</h5><div class="foot__col">
+        <a href="../tools/index.html">Free tools</a>
+        <a href="../tools/tds-section-finder.html">TDS section finder</a>
+        <a href="../tools/msme-interest-calculator.html">MSME interest</a>
+      </div></div>
+      <div><h5>Company</h5><div class="foot__col">
+        <a href="../team.html">Team</a>
+        <a href="../company.html">Company</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="mailto:connect@reconcilerai.com?subject=CV%20%E2%80%94%20Reconciler%20AI">Send a CV</a>
+      </div></div>
+      <div><h5>Legal</h5><div class="foot__col">
+        <a href="../privacy-policy.html">Privacy</a>
+        <a href="../terms-of-use.html">Terms</a>
+        <a href="../privacy-policy.html#grievance">Grievance officer</a>
+      </div></div>
+    </div>
+    <div class="foot__close">
+      <h2>Technology built to be accountable.</h2>
+    </div>
+    <div class="foot__bot">
+      <span>&copy; 2026 Reconciler AI Private Limited &middot; Ghaziabad, India &middot; CIN U62091UP2026PTC240874</span>
+      <nav>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-use.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/site.js" defer></script>
+<script src="../js/tools.js" defer></script>
+<script>
+(function(){"use strict";var R=window.RT;
+var t=R.today(),lastMonth=R.addMonths(t,-1);
+R.el("deductibleDate").value=R.toISO(lastMonth);
+R.el("deductDate").value=R.toISO(lastMonth);
+R.el("depositDate").value=R.toISO(t);
+R.el("filingDate").value=R.toISO(t);
+var live=false;
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>';
+
+R.el("wantFee").addEventListener("change",function(){
+  R.show("feeWrap",this.checked);if(live)calc();});
+
+R.el("neverDeducted").addEventListener("change",function(){
+  var n=this.checked;
+  R.show("deductWrap",!n);R.show("depositWrap",!n);
+  if(live)calc();});
+
+function depositDue(d){var m=d.getMonth(),y=d.getFullYear();
+  return m===2?new Date(y,3,30):new Date(y,m+1,7);}
+function returnDue(d){var m=d.getMonth(),y=d.getFullYear();
+  if(m>=3&&m<=5)return new Date(y,6,31);
+  if(m>=6&&m<=8)return new Date(y,9,31);
+  if(m>=9&&m<=11)return new Date(y+1,0,31);
+  return new Date(y,4,31);}
+function quarterName(d){var m=d.getMonth();
+  if(m>=3&&m<=5)return "Q1 \u00B7 Apr\u2013Jun";
+  if(m>=6&&m<=8)return "Q2 \u00B7 Jul\u2013Sep";
+  if(m>=9&&m<=11)return "Q3 \u00B7 Oct\u2013Dec";
+  return "Q4 \u00B7 Jan\u2013Mar";}
+function emptyState(msg){R.setHTML("out",'<div class="tempty">'+ICON+'<p>'+msg+'</p></div>');}
+
+function calc(){
+  live=true;
+  var amt=R.val("tdsAmt");
+  var never=R.el("neverDeducted").checked;
+  var deductible=R.parseDate(R.raw("deductibleDate"));
+  var deduct=never?null:R.parseDate(R.raw("deductDate"));
+  var deposit=never?null:R.parseDate(R.raw("depositDate"));
+
+  if(amt<=0||!deductible){emptyState("Enter the TDS amount and the date it became deductible.");return;}
+
+  if(never){
+    var m0=R.monthsInclusive(deductible,t),i0=amt*0.01*m0,dis=amt*0.30;
+    var h0='<div class="tres alert"><div class="k">Interest accrued so far</div><div class="v">'+R.inr(i0)+'</div>'+
+      '<div class="n">'+R.pct((i0/amt)*100,1)+' of the TDS of '+R.inr(amt)+' \u00B7 still running</div></div>';
+    h0+='<div class="tstats">'+R.stat("Months @1%",m0,true)+R.stat("Deductible since",R.fmtDate(deductible))+
+      R.stat("TDS not deducted",R.inr(amt))+R.stat("Expense at risk",R.inr(dis))+'</div>';
+    h0+='<div class="trows">'+R.row("Date tax was deductible",R.fmtDate(deductible))+
+      R.row("Computed to (today)",R.fmtDate(t))+
+      R.row("Interest u/s 201(1A)(i) @1%",R.inr(i0))+
+      R.row("Total interest",R.inr(i0),"tot")+'</div>';
+    h0+='<div class="tnote"><strong>The interest is the smaller problem.</strong> 30% of the underlying expenditure is disallowed for the year, reversing only in the year the TDS is finally deposited. Interest at 1.5% will also begin running from the date you eventually deduct.<br><br>'+
+      '<strong>Relief:</strong> if the payee has already declared the income and paid tax on it, you are not treated as an assessee in default \u2014 but interest still runs up to the date the payee filed.</div>';
+    R.setHTML("out",h0+R.actions());
+    R.wire("tds-interest-computation.csv",[["TDS amount",Math.round(amt)],
+      ["Date deductible",R.fmtDate(deductible)],["Status","Never deducted"],
+      ["Months @1%",m0],["Interest",Math.round(i0)]]);
+    return;
+  }
+
+  if(!deduct||!deposit){emptyState("Enter the deduction and deposit dates.");return;}
+  if(deduct<deductible){emptyState("The deduction date cannot fall before the date tax became deductible. Check date 2.");return;}
+  if(deposit<deduct){emptyState("The deposit date cannot fall before the deduction date. Check date 3.");return;}
+
+  var due=depositDue(deduct);
+  var m1=0,int1=0,lateDeduct=deduct>deductible;
+  if(lateDeduct){m1=R.monthsInclusive(deductible,deduct);int1=amt*0.01*m1;}
+  var m2=0,int2=0,onTime=deposit<=due;
+  if(!onTime){m2=R.monthsInclusive(deduct,deposit);int2=amt*0.015*m2;}
+
+  var fee=0,feeDays=0,rDue=returnDue(deduct),wantFee=R.el("wantFee").checked;
+  if(wantFee){var filing=R.parseDate(R.raw("filingDate"));
+    if(filing&&filing>rDue){feeDays=R.daysBetween(rDue,filing);fee=Math.min(200*feeDays,amt);}}
+
+  var total=int1+int2+fee,html="";
+
+  if(total===0){
+    html+='<div class="tres flat"><div class="k">Payable over and above the TDS</div><div class="v">\u20B90</div>'+
+      '<div class="n">Deducted when due and deposited by '+R.fmtDate(due)+'. No interest arises.</div></div>';
+  }else{
+    html+='<div class="tres'+(total>amt*0.05?" alert":"")+'"><div class="k">Payable over and above the TDS</div>'+
+      '<div class="v">'+R.inr(total)+'</div><div class="n">'+R.pct((total/amt)*100,1)+
+      ' of the TDS amount of '+R.inr(amt)+'</div></div>';
+    html+='<div class="tstats">'+
+      R.stat("Months @1%",lateDeduct?m1:"\u2014",lateDeduct)+
+      R.stat("Months @1.5%",onTime?"\u2014":m2,!onTime)+
+      R.stat("Interest",R.inr(int1+int2))+
+      R.stat("234E fee",fee>0?R.inr(fee):"\u2014")+'</div>';
+  }
+
+  html+='<div class="trows">'+
+    R.row("TDS amount",R.inr(amt))+
+    R.row("Date tax was deductible",R.fmtDate(deductible))+
+    R.row("Date of deduction",lateDeduct
+      ?R.fmtDate(deduct)+" "+R.pill(R.daysBetween(deductible,deduct)+"d late","dp")
+      :R.fmtDate(deduct)+" "+R.pill("On time","ok"))+
+    R.row("Deposit due date",R.fmtDate(due))+
+    R.row("Date of deposit",onTime
+      ?R.fmtDate(deposit)+" "+R.pill("On time","ok")
+      :R.fmtDate(deposit)+" "+R.pill(R.daysBetween(due,deposit)+"d late","dp"))+
+    R.row("Interest \u00B7 late deduction @1%",lateDeduct?R.inr(int1)+" ("+m1+"m)":"Nil")+
+    R.row("Interest \u00B7 late deposit @1.5%",onTime?"Nil":R.inr(int2)+" ("+m2+"m)");
+  if(wantFee)html+=R.row("Return due date",R.fmtDate(rDue)+" \u00B7 "+quarterName(deduct))+
+    R.row("Fee u/s 234E",fee>0?R.inr(fee)+" ("+feeDays+"d)":"Nil");
+  html+=R.row("Total interest and fee",R.inr(total),"tot")+
+        R.row("Grand total to deposit",R.inr(amt+total))+'</div>';
+
+  var note="";
+  if(total===0){
+    note="<strong>Clear.</strong> Tax was deducted when it fell due and the challan was deposited on or before "+
+      R.fmtDate(due)+", so nothing arises under Section 201(1A).";
+  }else{
+    if(!onTime){
+      var dl=R.daysBetween(due,deposit);
+      note="<strong>The month convention:</strong> interest runs from the deduction date of "+R.fmtDate(deduct)+
+        ", not from the due date, and any part of a month counts as a whole month. "+dl+" day"+(dl===1?"":"s")+
+        " past the deadline therefore attracts "+m2+" month"+(m2===1?"":"s")+" of interest.";
+      if(dl<=7)note+=" Depositing by "+R.fmtDate(due)+" would have cost nothing at all.";
+    }
+    if(lateDeduct){
+      note+=(note?"<br><br>":"")+"<strong>Late deduction stacks:</strong> the 1% limb runs separately from "+
+        R.fmtDate(deductible)+" to "+R.fmtDate(deduct)+", on top of the 1.5% limb. 30% of the related "+
+        "expenditure may also be disallowed for the year, reversing in the year of deposit.";
+    }
+    if(fee>0&&fee>=amt){
+      note+="<br><br><strong>Fee capped:</strong> at \u20B9200 a day the fee would be "+R.inr(200*feeDays)+
+        ", but Section 234E caps it at the TDS reported in the return.";
+    }
+  }
+  note+="<br><br><strong>Reporting:</strong> "+quarterName(deduct)+
+    ", on Form 138 for salary or Form 140 for non-salary residents. Quote the Section 393 payment code rather "+
+    'than the old 194-series number \u2014 <a href="tds-section-finder.html">find yours here</a>.';
+
+  html+='<div class="tnote">'+note+'</div>';
+  R.setHTML("out",html+R.actions());
+  R.wire("tds-interest-computation.csv",[["TDS amount",Math.round(amt)],
+    ["Date deductible",R.fmtDate(deductible)],["Date of deduction",R.fmtDate(deduct)],
+    ["Deposit due date",R.fmtDate(due)],["Date of deposit",R.fmtDate(deposit)],
+    ["Interest - late deduction (1%)",Math.round(int1)],
+    ["Interest - late deposit (1.5%)",Math.round(int2)],
+    ["Fee u/s 234E",Math.round(fee)],["Total interest and fee",Math.round(total)],
+    ["Grand total",Math.round(amt+total)]]);
+}
+R.wireCalc("tds","btnCalc",calc);})();
+</script>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice">
+  <p>We use only what is needed to run this site, plus anonymous usage counts if you allow them. Declining changes nothing else. <a href="../privacy-policy.html">Privacy Policy</a></p>
+  <div class="cookie__a">
+    <button class="navbtn ghost" id="ckNo" type="button">Decline</button>
+    <button class="navbtn" id="ckYes" type="button">Allow</button>
+  </div>
+</div>
+<script>
+(function(){
+  var body=document.body,nav=document.getElementById('nav');
+  var onS=function(){ if(nav) nav.classList.toggle('stuck', scrollY>8); };
+  onS(); addEventListener('scroll',onS,{passive:true});
+  var b=document.getElementById('burger');
+  if(b){
+    b.addEventListener('click',function(){var o=body.classList.toggle('menu');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+    document.addEventListener('click',function(e){if(body.classList.contains('menu')&&e.target.closest&&e.target.closest('.sheet a')){body.classList.remove('menu');b.setAttribute('aria-expanded','false');}});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&body.classList.contains('menu')){body.classList.remove('menu');b.setAttribute('aria-expanded','false');b.focus();}});
+  }
+  var bar=document.getElementById('cookie');
+  if(bar){
+    var K='rai-consent',st=null;try{st=localStorage.getItem(K);}catch(e){}
+    var close=function(v){bar.classList.remove('up');try{localStorage.setItem(K,v);}catch(e){}};
+    if(!st) setTimeout(function(){bar.classList.add('up');},1400);
+    var y=document.getElementById('ckYes'),n=document.getElementById('ckNo');
+    if(y)y.addEventListener('click',function(){close('yes');});
+    if(n)n.addEventListener('click',function(){close('no');});
+  }
+})();
+</script>
+<script>
+(function(){
+  var item=document.querySelector('.nav__mid .navitem'); if(!item) return;
+  var top=item.querySelector('.navtop'); if(!top) return;
+  top.setAttribute('aria-haspopup','true'); top.setAttribute('aria-expanded','false');
+  var open=function(v){ item.classList.toggle('open',v); top.setAttribute('aria-expanded',String(v)); };
+  top.addEventListener('click',function(e){ e.preventDefault(); open(!item.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!item.contains(e.target)) open(false); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'){ open(false); top.blur(); } });
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen={};
+  document.addEventListener('mouseover',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(!a) return;
+    var h=a.getAttribute('href'); if(!h||h.charAt(0)==='#'||seen[h]||/^https?:/.test(h)) return;
+    seen[h]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=h; document.head.appendChild(l);
+  },{passive:true});
+  if(reduce) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(!a) return;
+    if(a.target||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    var h=a.getAttribute('href'); if(!h||/^https?:/.test(h)) return;
+    e.preventDefault(); document.body.classList.add('leaving');
+    setTimeout(function(){ location.href=h; },150);
+  });
+  addEventListener('pageshow',function(){ document.body.classList.remove('leaving'); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('btnCalc')||document.querySelector('.tgo');
+  var out=document.getElementById('out')||document.getElementById('results');
+  if(!btn||!out) return;
+  btn.addEventListener('click',function(){
+    setTimeout(function(){
+      if(innerWidth>900) return;
+      var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var y=out.getBoundingClientRect().top+scrollY-90;
+      scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+      out.setAttribute('tabindex','-1'); out.focus({preventScroll:true});
+    },120);
+  });
+})();
+</script>
+<script src="../js/nav-dock.js" defer></script>
+</body>
+</html>

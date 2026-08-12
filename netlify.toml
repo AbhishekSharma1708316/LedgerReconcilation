@@ -1,0 +1,93 @@
+# Reconciler AI — Netlify configuration
+
+[build]
+  publish = "."
+
+# ── Retired pages from the previous site ──────────────────────────────
+# Keep old inbound links and search results working.
+[[redirects]]
+  from = "/demo"
+  to = "/reconciler.html"
+  status = 301
+[[redirects]]
+  from = "/demo.html"
+  to = "/reconciler.html"
+  status = 301
+[[redirects]]
+  from = "/trust"
+  to = "/reconciler.html#compliance"
+  status = 301
+[[redirects]]
+  from = "/trust.html"
+  to = "/reconciler.html#compliance"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/index.html#contact"
+  status = 301
+[[redirects]]
+  from = "/contact.html"
+  to = "/index.html#contact"
+  status = 301
+[[redirects]]
+  from = "/changelog"
+  to = "/tools/"
+  status = 301
+[[redirects]]
+  from = "/changelog.html"
+  to = "/tools/"
+  status = 301
+
+
+[[redirects]]
+  from = "/third-division"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/third-division.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/company.html"
+  status = 301
+[[redirects]]
+  from = "/our-team"
+  to = "/team.html"
+  status = 301
+
+# ── Pretty URLs ───────────────────────────────────────────────────────
+[[redirects]]
+  from = "/tools/:slug"
+  to = "/tools/:slug.html"
+  status = 200
+[[redirects]]
+  from = "/:slug"
+  to = "/:slug.html"
+  status = 200
+  force = false
+
+# ── Headers ───────────────────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

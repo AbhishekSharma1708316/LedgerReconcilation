@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reconciler AI — the last stop before filing</title>
+<meta name="description" content="Reconciler AI runs an independent verification pass over bank, ledger, GST and TDS records before you file. Upload only, read-only, nothing retained when the session closes. In development, with early access open to CA firms and finance teams in India." />
+<meta name="theme-color" content="#12372F" />
+<link rel="canonical" href="https://www.reconcilerai.com/reconciler.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Reconciler AI" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Reconciler AI — the last stop before filing" />
+<meta property="og:description" content="An independent verification pass over bank, ledger, GST and TDS before a return leaves your office. Upload only, read-only, nothing kept." />
+<meta property="og:url" content="https://www.reconcilerai.com/reconciler.html" />
+<meta property="og:image" content="https://www.reconcilerai.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Reconciler AI — the last stop before filing" />
+<meta name="twitter:description" content="An independent verification pass over bank, ledger, GST and TDS. Upload only, read-only, nothing kept." />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="assets/favicon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Reconciler AI",
+"brand":{"@type":"Brand","name":"Reconciler AI"},
+"description":"An independent verification pass over bank, ledger, GST and TDS records before filing. Upload only, read-only, nothing retained.",
+"url":"https://www.reconcilerai.com/reconciler.html","category":"Financial reconciliation software"}
+</script>
+<style>
+:root{
+  --paper:#F5F2EA;--surface:#FCFAF4;--surface-2:#E9E7DC;
+  --ink:#121816;--ink-2:#4C554F;--ink-3:#5F6963;--rule:#DFDBCC;--rule-2:#EBE7DA;
+  --brand:#12372F;--brand-2:#237A63;--brand-ink:#F5F2EA;--bronze:#9A7A45;--sage:#C6D2C8;
+  --matched:#237A63;--matched-up:#7FC9AC;--exception:#A5493A;--exception-up:#E3A196;--figure:#2F6A5C;--brass:#9A7A45;
+  --ff-display:"Fraunces","Georgia",serif;--ff-ui:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;--ff-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:84px;--s8:108px;
+  --nav-h:74px;--nav-h2:60px;--gut:clamp(20px,5vw,64px);--max:1240px;
+  --t:220ms cubic-bezier(.4,0,.2,1);--t-fast:150ms cubic-bezier(.4,0,.2,1);
+  --shadow:0 1px 2px rgba(18,24,22,.05),0 8px 24px -12px rgba(18,24,22,.14);
+  --shadow-lg:0 2px 4px rgba(18,24,22,.06),0 30px 70px -26px rgba(18,24,22,.28);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ff-ui);font-weight:400;font-size:17px;line-height:1.6;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--brand);color:var(--brand-ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--brand);color:var(--brand-ink);padding:11px 18px;border-radius:8px}.skip:focus{left:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut);width:100%}
+.eyebrow{font-family:var(--ff-ui);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block}
+h1,h2,h3,h4{margin:0;font-weight:400}p{margin:0}
+.d-page{font-family:var(--ff-display);font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:500;line-height:1.02;letter-spacing:-.022em}
+.d-page em{font-style:italic}
+.d-sec{font-family:var(--ff-display);font-size:clamp(1.7rem,3vw,2.6rem);font-weight:500;line-height:1.1;letter-spacing:-.018em}
+.d-sec em{font-style:italic}
+.lead{font-size:clamp(1.08rem,1.35vw,1.28rem);line-height:1.55;color:var(--ink-2)}
+.small{font-size:15px;line-height:1.55;color:var(--ink-2)}
+strong{font-weight:600;color:var(--ink)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;height:var(--nav-h);background:rgba(245,242,234,.6);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid transparent;transition:height var(--t),background var(--t),border-color var(--t),box-shadow var(--t)}
+.nav.stuck{height:var(--nav-h2);background:rgba(245,242,234,.82);border-bottom-color:var(--rule);box-shadow:0 10px 30px -22px rgba(18,24,22,.4)}
+.nav__in{max-width:var(--max);margin:0 auto;height:100%;padding:0 var(--gut);display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
+.lockup{display:inline-flex;align-items:center;gap:10px}
+.logo-img{height:34px;width:auto;display:block;transition:height var(--t)}.nav.stuck .logo-img{height:30px}
+.logo-img--sm{height:30px}
+.wordmark{font-family:var(--ff-ui);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.wordmark .ai{color:var(--brand-2);font-weight:700}
+.nav__mid{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:var(--s4)}
+.nav__mid a{position:relative;font-size:14.5px;font-weight:500;color:var(--ink-2);padding:8px 14px;border-radius:8px;transition:color var(--t-fast)}
+.nav__mid a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1.5px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.nav__mid a:hover{color:var(--ink)}.nav__mid a:hover::after{transform:scaleX(1)}
+.nav__mid a.on{color:var(--brand)}.nav__mid a.on::after{transform:scaleX(1)}
+.linkcta{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--brand);padding:8px 6px}
+.linkcta svg{transition:transform var(--t-fast)}.linkcta:hover svg{transform:translateX(4px)}
+.nav__cta{display:flex;align-items:center;gap:var(--s2)}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;margin-right:-8px}
+.burger span{display:block;width:20px;height:1.5px;background:var(--ink);position:relative;border-radius:2px}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform var(--t-fast)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+body.menu .burger span{background:transparent}
+body.menu .burger span::before{transform:translateY(6px) rotate(45deg)}
+body.menu .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.sheet{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:79;background:var(--paper);border-bottom:1px solid var(--rule);padding:var(--s2) var(--gut) var(--s4);display:none;flex-direction:column;box-shadow:var(--shadow-lg)}
+body.menu .sheet{display:flex}
+.sheet a{padding:15px 0;border-bottom:1px solid var(--rule-2);font-size:18px;font-weight:500;color:var(--ink)}
+.sheet a:last-child{border-bottom:0}.sheet .btn{margin-top:var(--s3)}
+
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid transparent;transition:transform var(--t-fast),background var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast);white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-pr{background:var(--brand);color:var(--brand-ink);box-shadow:0 1px 2px rgba(18,55,47,.2)}
+.btn-pr:hover{background:var(--brand-2);box-shadow:0 8px 20px -8px rgba(18,55,47,.55)}
+.btn-line{border-color:var(--rule);color:var(--ink);background:var(--surface)}.btn-line:hover{border-color:var(--ink)}
+.btn-sm{padding:9px 15px;font-size:14px}
+.arrow{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:15px;color:var(--brand-2)}
+.arrow svg{transition:transform var(--t-fast)}a:hover>.arrow svg{transform:translateX(4px)}
+
+main{padding-top:var(--nav-h)}
+.sec-sm{padding:var(--s7) 0;position:relative}
+.sechead{max-width:64ch;margin-bottom:var(--s5)}.sechead .d-sec{margin-top:var(--s2)}.sechead .lead{margin-top:var(--s2)}
+
+/* flagship navy hero */
+.ph{background:var(--brand);color:var(--brand-ink);position:relative;overflow:hidden;padding:clamp(52px,9vh,120px) 0 clamp(48px,8vh,96px)}
+.ph__grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:repeating-linear-gradient(to bottom,transparent 0 47px,rgba(245,242,234,.05) 47px 48px),repeating-linear-gradient(to right,transparent 0 47px,rgba(245,242,234,.05) 47px 48px);-webkit-mask-image:radial-gradient(120% 100% at 70% 30%,#000 40%,transparent);mask-image:radial-gradient(120% 100% at 70% 30%,#000 40%,transparent);opacity:0;transition:opacity 900ms ease-out}
+body.ready .ph__grid{opacity:1}
+.ph__mark{position:absolute;right:-60px;bottom:-60px;height:min(46vw,420px);opacity:.08;z-index:0;pointer-events:none}
+.ph .wrap{position:relative;z-index:1}
+.crumb{font-family:var(--ff-mono);font-size:12px;color:#9AA79F}
+.crumb a{color:#B9BDD8}.crumb a:hover{color:#fff}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);border:1px solid color-mix(in srgb,var(--brass) 50%,transparent);border-radius:20px;padding:5px 12px;margin-top:var(--s4)}
+.badge b{width:6px;height:6px;border-radius:50%;background:var(--brass);display:block}
+.ph .d-page{color:var(--brand-ink);margin-top:var(--s3);max-width:15ch}
+.ph__lead{margin-top:var(--s4);max-width:52ch;color:#C6C9E4;font-size:clamp(1.08rem,1.4vw,1.3rem);line-height:1.55}
+.ph__cta{margin-top:var(--s5);display:flex;gap:var(--s2);flex-wrap:wrap}
+.ph .btn-pr{background:var(--brand-ink);color:var(--brand)}
+.ph .btn-pr:hover{background:#fff}
+.ph .btn-line{background:transparent;border-color:rgba(245,242,234,.32);color:var(--brand-ink)}
+.ph .btn-line:hover{border-color:var(--brand-ink)}
+.pledge{margin-top:var(--s6);display:flex;gap:var(--s5);flex-wrap:wrap;border-top:1px solid rgba(245,242,234,.16);padding-top:var(--s4)}
+.pledge div{display:flex;flex-direction:column;gap:4px}
+.pledge .k{font-family:var(--ff-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9AA79F}
+.pledge .v{font-size:15px;font-weight:600;color:var(--brand-ink)}
+
+/* steps */
+.rec-intro{padding-top:var(--s6);padding-bottom:var(--s6)}
+.rec-intro__flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);margin-bottom:var(--s4)}
+.rec-intro__flow span,.rec-intro__flow strong{min-height:46px;display:grid;place-items:center;padding:8px 14px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:600;text-align:center}
+.rec-intro__flow strong{background:var(--brand-2);color:var(--brand-ink)}
+.rec-intro__flow b{font-size:25px;color:var(--brand-2);font-weight:500;text-align:center}
+.rec-intro__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rec-intro__card{padding:24px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow)}
+.rec-intro__card h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.rec-intro__card p{margin-top:10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:760px){
+  .rec-intro__flow{grid-template-columns:1fr;gap:8px}
+  .rec-intro__flow b{transform:rotate(90deg);line-height:1}
+  .rec-intro__grid{grid-template-columns:1fr}
+}
+
+.stage{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:var(--s6) 0;border-top:1px solid var(--rule)}
+.stage:first-of-type{border-top:1px solid var(--brand)}
+.stage__l{position:sticky;top:calc(var(--nav-h) + 28px);align-self:start}
+.stage__n{font-family:var(--ff-mono);font-size:12px;color:var(--brand-2);font-weight:500}
+.stage__l h3{font-family:var(--ff-display);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:500;letter-spacing:-.015em;margin-top:10px;line-height:1.1}
+.stage__r p{color:var(--ink-2);font-size:16.5px;max-width:64ch}
+.stage__r p + p{margin-top:var(--s3)}
+
+
+/* documents trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s5)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(22px,2.4vw,32px);box-shadow:var(--shadow);transition:transform var(--t),border-color var(--t)}
+.panel:hover{transform:translateY(-3px);border-color:var(--brand)}
+.panel__ic{width:42px;height:42px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--brand)}
+.panel__ic svg{width:22px;height:22px}
+.panel h3{font-family:var(--ff-ui);font-size:18px;font-weight:700;letter-spacing:-.01em;margin-top:var(--s3)}
+.panel p{color:var(--ink-2);font-size:15px;margin-top:10px}
+.note{font-size:14px;color:var(--ink-2);margin-top:var(--s5);border-left:2px solid var(--brand);padding:2px 0 2px var(--s3);max-width:74ch}
+
+/* tools cross-link */
+.xlink{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(22px,3vw,36px)}
+.xlink h3{font-family:var(--ff-display);font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:500;letter-spacing:-.015em;max-width:24ch}
+.xlink p{color:var(--ink-2);font-size:15px;margin-top:8px}
+
+.band{background:var(--brand);color:var(--brand-ink);border-radius:24px;padding:clamp(32px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;position:relative;overflow:hidden}
+.band .d-sec{color:var(--brand-ink);max-width:22ch;position:relative;z-index:1}
+.band .btn-pr{background:var(--brand-ink);color:var(--brand);position:relative;z-index:1}
+.band .btn-pr:hover{background:#fff;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+.band__mk{position:absolute;right:-30px;bottom:-40px;height:220px;opacity:.1;z-index:0}
+
+.foot{border-top:1px solid var(--rule);padding:var(--s6) 0 var(--s5);margin-top:var(--s7)}
+.foot__top{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:var(--s5)}
+.foot__b .lockup{margin-bottom:var(--s3)}
+.foot__b p{color:var(--ink-2);font-size:15px;max-width:30ch}
+.foot__close{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--rule)}
+.foot__close .d-sec{max-width:20ch}
+.foot h5{font-family:var(--ff-mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--s3)}
+.foot__col{display:flex;flex-direction:column;gap:11px}
+.foot__col a{font-size:15px;color:var(--ink-2);transition:color var(--t-fast),transform var(--t-fast)}.foot__col a:hover{color:var(--brand);transform:translateX(3px)}
+.foot__bot{margin-top:var(--s6);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
+.foot__bot nav{display:flex;gap:var(--s3);flex-wrap:wrap}.foot__bot a:hover{color:var(--brand)}
+
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:640px;margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow-lg);padding:var(--s3);display:flex;gap:var(--s3);align-items:center;justify-content:space-between;flex-wrap:wrap;transform:translateY(140%);transition:transform 460ms cubic-bezier(.22,.61,.36,1)}
+.cookie.up{transform:translateY(0)}
+.cookie p{font-size:13.5px;color:var(--ink-2);max-width:44ch}
+.cookie a{color:var(--brand);border-bottom:1px solid var(--rule)}
+.cookie__a{display:flex;gap:var(--s2)}
+
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;transition:opacity 480ms ease-out,transform 560ms cubic-bezier(.22,.61,.36,1)}
+.rv-d1.in{transition-delay:70ms}.rv-d2.in{transition-delay:140ms}
+
+@media (max-width:1040px){
+  .nav__mid{display:none}.burger{display:flex}.nav__cta .linkcta{display:none}
+  .stage{grid-template-columns:1fr;gap:var(--s3)}.stage__l{position:static}
+  .exc-grid{grid-template-columns:1fr;gap:var(--s5)}
+  .trio{grid-template-columns:1fr}.foot__top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}.sec-sm{padding:var(--s5) 0}
+  .pledge{gap:var(--s3) var(--s5)}
+  .band{flex-direction:column;align-items:flex-start}.foot__top{grid-template-columns:1fr}
+  .xlink{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms !important}.rv{opacity:1;transform:none}.ph__grid{opacity:1}}
+@media print{.nav,.sheet,.cookie{display:none}main{padding-top:0}body{background:#fff;color:#000}}
+
+/* transaction UI — pipeline + inspectable exceptions */
+.pipe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.pipe span.s{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:6px 12px;transition:border-color .4s,color .4s}
+.pipe span.s b{width:6px;height:6px;border-radius:50%;background:var(--rule);display:block;transition:background .4s}
+.pipe span.s.on{color:var(--brand);border-color:var(--brand-2)}
+.pipe span.s.on b{background:var(--brand-2)}
+.pipe .arw{color:var(--ink-3);font-size:12px}
+.txnpanel{background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.txnpanel__h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule-2)}
+.txnpanel__h .t{font-family:var(--ff-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.txnpanel__h .c{font-family:var(--ff-mono);font-size:10.5px;color:var(--brand-2)}
+.trow{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule-2);transition:background .2s}
+.trow:last-of-type{border-bottom:0}
+.trow.q{cursor:pointer}
+.trow.q:hover{background:var(--paper)}
+.trow__ic{width:28px;height:28px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-2);flex:none}
+.trow__ic svg{width:15px;height:15px}
+.trow.m .trow__ic{color:var(--matched)}
+.trow.r .trow__ic{color:var(--review)}
+.trow.u .trow__ic{color:var(--exception)}
+.trow__amt{font-family:var(--ff-mono);font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.trow__ref{font-family:var(--ff-mono);font-size:10.5px;color:var(--ink-3);margin-top:3px}
+.trow__st{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:20px;white-space:nowrap}
+.trow__st b{width:6px;height:6px;border-radius:50%;display:block}
+.s-m{color:var(--matched);background:rgba(35,122,99,.09)}.s-m b{background:var(--matched)}
+.s-r{color:var(--review);background:rgba(169,139,91,.12)}.s-r b{background:var(--review)}
+.s-u{color:var(--exception);background:rgba(165,73,58,.1)}.s-u b{background:var(--exception)}
+.trow__exp{grid-column:1/-1;display:none;padding-top:13px;margin-top:2px;border-top:1px dashed var(--rule);grid-template-columns:1fr 1fr auto;gap:14px}
+.trow.show .trow__exp{display:grid}
+.trow.show{background:var(--paper)}
+.tf .k{display:block;font-family:var(--ff-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tf .v{display:block;font-family:var(--ff-mono);font-size:12.5px;color:var(--ink);margin-top:4px}
+.tf .v.diff{color:var(--exception)}
+.tf .v.rev{color:var(--review)}
+.trow__why{grid-column:1/-1;font-size:13px;color:var(--ink-2);margin-top:4px}
+.trow__why em{font-style:normal;color:var(--brand);font-weight:600}
+.txnpanel__f{padding:13px 18px;border-top:1px solid var(--rule-2);font-family:var(--ff-mono);font-size:10.5px;color:var(--ink-3);text-align:center}
+@media (max-width:640px){.trow__exp{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.pipe span.s,.pipe span.s b{transition-duration:1ms !important}}
+
+/* Services dropdown */
+.navitem{position:relative}
+.navtop{display:inline-flex;align-items:center;gap:6px}
+.navtop svg{transition:transform var(--t)}
+.navitem:hover .navtop svg,.navitem:focus-within .navtop svg{transform:rotate(180deg)}
+.submenu{position:absolute;top:calc(100% + 8px);left:0;min-width:296px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 2px 4px rgba(18,24,22,.06),0 30px 60px -28px rgba(18,24,22,.3);padding:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity var(--t),transform var(--t),visibility var(--t)}
+.navitem:hover .submenu,.navitem:focus-within .submenu{opacity:1;visibility:visible;transform:none}
+.submenu a{display:block;padding:11px 13px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink);transition:background var(--t-fast)}
+.submenu a span{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:3px;letter-spacing:0}
+.submenu a:hover{background:var(--paper)}
+.submenu a::after{display:none}
+.sheet .sub{padding-left:14px;font-size:16px;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.submenu,.navtop svg{transition-duration:1ms !important}}
+
+.devnote{margin-top:var(--s5);max-width:64ch;font-size:14.5px;line-height:1.55;color:var(--sage);border-left:2px solid var(--bronze);padding:4px 0 4px var(--s3)}
+.trow.d .trow__ic{color:var(--figure)}
+.s-d{color:var(--figure);background:rgba(47,106,92,.1)}.s-d b{background:var(--figure)}
+@media (max-width:640px){.devnote{font-size:14px}}
+
+/* ── mobile pass: vertical storytelling, not shrunk desktop ── */
+@media (max-width:640px){
+  .sechead{margin-bottom:var(--s4)}
+  .sechead .lead{margin-top:var(--s2)}
+  .hero__meta{gap:var(--s3);padding-top:var(--s3)}
+  .hero__meta div{flex:1 1 100%}
+  .eco{max-width:300px}
+  .cap-block{padding:var(--s5) 0;gap:var(--s4)}
+  .cap-block h3{margin-top:var(--s2)}
+  .cap-block p{margin-top:var(--s2)}
+  /* reconciler + dashboard rows stack cleanly */
+  .trow,.txn{grid-template-columns:auto 1fr;row-gap:9px}
+  .trow__st,.txn__st{grid-column:2;justify-self:start}
+  .trow__exp,.txn__exp{grid-template-columns:1fr;gap:10px}
+  /* campaign board becomes a vertical list, nothing hidden */
+  .board__cols{grid-template-columns:1fr;gap:8px}
+  .board__cols .col,.board__cols .col:nth-child(n+3),.board__cols .col:nth-child(n+4){display:block}
+  .col{min-height:0;padding:11px 12px}
+  .col .slot{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+  .col .post{margin-bottom:0;min-width:150px}
+  /* stage rail: keep one line, scrollable */
+  .steprail{padding:12px 13px 13px}
+  .steprail__list{gap:14px}
+  /* people + panels */
+  .person{padding:var(--s3)}
+  .posband{padding:var(--s4)}
+  .band{gap:var(--s3)}
+  .contact{padding:var(--s4) var(--s3)}
+  .foot__close{margin-top:var(--s5);padding-top:var(--s4)}
+  .foot__close .d-sec,.foot__close h2{font-size:clamp(1.5rem,7vw,2rem)}
+}
+
+.navitem.open .submenu{opacity:1;visibility:visible;transform:none}
+.navitem.open .navtop svg{transform:rotate(180deg)}
+.nav__mid a.on{color:var(--brand)}
+@media (hover:none){.navitem:hover .submenu{opacity:0;visibility:hidden;transform:translateY(-6px)}
+ .navitem.open .submenu{opacity:1;visibility:visible;transform:none}}
+
+/* page transition */
+.pt{opacity:1;transition:opacity 180ms ease}
+body.leaving .pt{opacity:.35}
+@media (prefers-reduced-motion:reduce){.pt{transition:none}body.leaving .pt{opacity:1}}
+</style>
+<link rel="stylesheet" href="css/nav-dock.css" />
+</head>
+<body data-dock="on">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="lockup" href="index.html" aria-label="Reconciler AI — home">
+      <img class="logo-img" src="assets/logo.png" alt="Reconciler AI" width="35" height="34" />
+      <span class="wordmark">Reconciler <span class="ai">AI</span></span>
+    </a>
+        <div class="nav__mid">
+      <div class="navitem">
+        <a class="navtop" href="software.html">Services
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5l3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="submenu">
+          <a href="software.html">Custom Software Development<span>Systems built to a written specification</span></a>
+          <a href="social.html">Social Media Management<span>Institutional communications, run to a cycle</span></a>
+        </div>
+      </div>
+      <a href="reconciler.html" class="on" aria-current="page">Reconciler AI</a>
+      <a href="tools/index.html">Tools</a>
+      <a href="company.html">Company</a>
+    </div>
+    <div class="nav__cta">
+      <a class="linkcta" href="index.html#contact">Contact</a>
+      <a class="btn btn-pr btn-sm" href="index.html#contact">Start a Project
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="railnav" aria-label="Primary (docked)">
+  <img class="railnav__mk" src="assets/logo.png" alt="" width="26" height="25" />
+  <a href="index.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Home</a>
+  <a href="software.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Software</a>
+  <a href="social.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg>Social</a>
+  <a href="reconciler.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/></svg>Reconciler AI</a>
+  <a href="tools/index.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Tools</a>
+  <a href="company.html"><svg class="railnav__i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V6.5L12 4l7 2.5V20M9.5 20v-4h5v4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Company</a>
+  <a class="railnav__cta" href="index.html#contact">Start a Project</a>
+</nav>
+<nav class="sheet" id="sheet" aria-label="Menu">
+  <a href="software.html">Services</a>
+  <a class="sub" href="software.html">Custom Software Development</a>
+  <a class="sub" href="social.html">Social Media Management</a>
+  <a href="reconciler.html">Reconciler AI</a>
+  <a href="tools/index.html">Tools</a>
+  <a href="company.html">Company</a>
+  <a href="index.html#contact">Contact</a>
+  <a class="btn btn-pr btn-sm" href="index.html#contact">Start a Project</a>
+</nav>
+
+<main id="main" class="pt">
+
+<!-- flagship navy hero -->
+<section class="ph">
+  <div class="ph__grid" aria-hidden="true"></div>
+  <img class="ph__mark" src="assets/logo-light.png" alt="" aria-hidden="true" />
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Reconciler AI</div>
+    <span class="badge"><b></b>Reconciler AI &middot; In development &middot; Early access</span>
+    <h1 class="d-page">The last stop <em>before filing.</em></h1>
+    <p class="ph__lead">An independent verification pass over bank, ledger, GST and TDS records before a return leaves your office. Upload only, read-only, and nothing kept when the session closes.</p>
+    <div class="ph__cta">
+      <a class="btn btn-pr" href="index.html#contact">Join Early Access
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-line" href="#steps">How the pass works</a>
+    </div>
+    <p class="devnote">Reconciler AI is in development and not yet available for production use. Everything described on this page is the design the product is being built to &mdash; it is a statement of intent, not of shipped functionality. Early-access places are being taken now.</p>
+    <div class="pledge">
+      <div><span class="k">Access</span><span class="v">Upload only &mdash; no integration</span></div>
+      <div><span class="k">Writes</span><span class="v">Read-only by design</span></div>
+      <div><span class="k">Retention</span><span class="v">No retention by design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- product positioning -->
+<section class="sec-sm rec-intro">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow rv">The independent verification layer</span>
+      <h2 class="d-sec rv">Check the numbers before they become a filing problem.</h2>
+      <p class="lead rv">Reconciler AI is designed as a reconciliation and financial compliance intelligence layer between accounting records and filing or audit.</p>
+    </div>
+
+    <div class="rec-intro__flow rv" aria-label="Reconciler AI verification flow">
+      <span>Accounting</span><b aria-hidden="true">→</b><strong>Reconciler AI — Verify</strong><b aria-hidden="true">→</b><span>Filing / Audit</span>
+    </div>
+
+    <div class="rec-intro__grid">
+      <div class="rec-intro__card rv">
+        <h3>What it checks</h3>
+        <p>Bank–ledger reconciliation, GST/TDS pre-filing verification, financial data checks, and audit-ready exception reports with evidence trails.</p>
+      </div>
+      <div class="rec-intro__card rv rv-d1">
+        <h3>Built for accounting teams</h3>
+        <p>Designed for CA firms, auditors, finance teams, and MSMEs that need an independent check before filing or audit.</p>
+      </div>
+      <div class="rec-intro__card rv rv-d2">
+        <h3>Works with existing files</h3>
+        <p>Designed around PDF, Excel, CSV, and Tally-style exports, without requiring an accounting-system integration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- six steps -->
+<section class="sec-sm" id="steps">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow rv">The pass</span>
+      <h2 class="d-sec rv">Six steps, from upload to nothing kept.</h2>
+      <p class="lead rv">The whole pass runs in one session. This is what happens inside it.</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage__l"><span class="stage__n">01</span><h3>You upload</h3></div>
+      <div class="stage__r">
+        <p>You supply the documents you already produce at period close: the bank statement, the ledger export, and the returns data. PDF, Excel, CSV, or a Tally or Zoho export.</p>
+        <p>There is no integration step by design: no API keys, no credentials for your accounting system, and no plug-in installed against your books. If your firm's policy forbids third-party access to the accounting system, that policy is not in the way here.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage__l"><span class="stage__n">02</span><h3>Extraction</h3></div>
+      <div class="stage__r">
+        <p>Each document is designed to be parsed into rows: date, particulars, amount, and where in the source it came from. Scanned statements are read too, and anything the parser cannot read confidently is flagged as unread rather than guessed at.</p>
+        <p>That distinction matters more than it sounds. A reconciliation tool that silently guesses a number is worse than one that admits it could not read it.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage__l"><span class="stage__n">03</span><h3>Matching</h3></div>
+      <div class="stage__r">
+        <p>Entries are matched on amount, date proximity and reference. Exact pairs settle first, then near matches within a tolerance you set — a payment cleared two days later, a reference typed with a different spacing.</p>
+        <p>Split and merged entries are handled: one bank credit against three ledger lines, or one ledger entry against a batched settlement. These are the cases where manual reconciliation actually loses time.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage__l"><span class="stage__n">04</span><h3>Statutory cross-check</h3></div>
+      <div class="stage__r">
+        <p>The ledger is checked against GSTR-2B for input credit and Form 26AS for tax deducted &mdash; from files you supply, not through a portal connection. Where a supplier appears in one and not the other, or an amount differs, it is raised as an exception rather than netted off.</p>
+        <p>This is the check that most often catches something before filing rather than after a notice, because it compares what you are about to claim against what the department already holds.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage__l"><span class="stage__n">05</span><h3>Review</h3></div>
+      <div class="stage__r">
+        <p>Every exception is presented with both amounts, both sources, and the date each was drawn from. You decide what each one is. Reconciler AI does not resolve exceptions and does not post corrections — it cannot write to anything.</p>
+        <p>The output is designed to be read by a reviewer who was not present for the work, which is what a working paper has to survive.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage__l"><span class="stage__n">06</span><h3>Close</h3></div>
+      <div class="stage__r">
+        <p>The product is being built so that when a session ends, the files and everything derived from them are discarded. Nothing is written to a database, nothing is retained for training, and there is no copy for us to produce later on request — because there is no copy.</p>
+        <p>If you need the output, you export it before you close. That is deliberate: the alternative is a permanent archive of client financial records held by a vendor, which is a liability neither of us needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- exception feature -->
+<section class="sec-sm">
+  <div class="wrap">
+    <div class="exc-grid">
+      <div class="rv">
+        <span class="eyebrow">What an exception is</span>
+        <h2 class="d-sec" style="margin-top:var(--s2);max-width:20ch">Every exception carries both figures and both sources.</h2>
+        <p style="margin-top:var(--s4)">An exception is never a count. It names the two amounts, the two documents they came from, and the date each was drawn from — so the person reviewing it can decide what it is without going back to the source themselves.</p>
+        <p>Reconciler AI does not resolve it, net it off, or post a correction. That judgement belongs to the professional signing the return.</p>
+      </div>
+      <div class="txnpanel rv rv-d1" id="txnpanel">
+        <div class="pipe" style="padding:16px 18px 0;margin:0">
+          <span class="s" data-p="0"><b></b>Bank</span><span class="arw">&rarr;</span>
+          <span class="s" data-p="1"><b></b>Ledger</span><span class="arw">&rarr;</span>
+          <span class="s" data-p="2"><b></b>GST / TDS</span><span class="arw">&rarr;</span>
+          <span class="s" data-p="3"><b></b>Exceptions</span><span class="arw">&rarr;</span>
+          <span class="s" data-p="4"><b></b>Verified</span>
+        </div>
+        <div class="txnpanel__h"><span class="t">Pass output &middot; June</span><span class="c">3 need a human</span></div>
+
+        <div class="trow m"><span class="trow__ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><span class="trow__amt">&#8377; 48,200</span><span class="trow__ref">NEFT &middot; 12 Jun</span></span>
+          <span class="trow__st s-m"><b></b>Matched</span></div>
+
+        <div class="trow r q" tabindex="0" role="button" aria-expanded="false"><span class="trow__ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          <span><span class="trow__amt">&#8377; 12,500</span><span class="trow__ref">UPI &middot; 14 Jun &middot; tap to inspect</span></span>
+          <span class="trow__st s-r"><b></b>Review</span>
+          <span class="trow__exp">
+            <span class="tf"><span class="k">Source A &mdash; Bank</span><span class="v">&#8377; 12,500 &middot; statement, 14 Jun</span></span>
+            <span class="tf"><span class="k">Source B &mdash; Ledger</span><span class="v">&#8377; 13,400 &middot; Tally, 15 Jun</span></span>
+            <span class="tf"><span class="k">Difference</span><span class="v rev">&#8377; 900</span></span>
+            <span class="trow__why">Possible bank charge or a posting error. <em>You decide &mdash; Reconciler AI will not.</em></span>
+          </span></div>
+
+        <div class="trow m"><span class="trow__ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><span class="trow__amt">&#8377; 84,000</span><span class="trow__ref">RTGS &middot; 18 Jun</span></span>
+          <span class="trow__st s-m"><b></b>Matched</span></div>
+
+        <div class="trow u q" tabindex="0" role="button" aria-expanded="false"><span class="trow__ic"><svg viewBox="0 0 24 24" fill="none"><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span><span class="trow__amt">&#8377; 31,750</span><span class="trow__ref">Cheque &middot; 21 Jun &middot; tap to inspect</span></span>
+          <span class="trow__st s-u"><b></b>Unmatched</span>
+          <span class="trow__exp">
+            <span class="tf"><span class="k">Source A &mdash; Bank</span><span class="v">&#8377; 31,750 &middot; statement, 21 Jun</span></span>
+            <span class="tf"><span class="k">Source B &mdash; Ledger</span><span class="v">no entry found</span></span>
+            <span class="tf"><span class="k">Difference</span><span class="v diff">&#8377; 31,750</span></span>
+            <span class="trow__why">Cleared at the bank with nothing posted against it. <em>Raised, never netted off.</em></span>
+          </span></div>
+
+
+        <div class="trow d q" tabindex="0" role="button" aria-expanded="false"><span class="trow__ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          <span><span class="trow__amt">&#8377; 9,400</span><span class="trow__ref">NEFT &middot; 24 Jun &middot; tap to inspect</span></span>
+          <span class="trow__st s-d"><b></b>Duplicate</span>
+          <span class="trow__exp">
+            <span class="tf"><span class="k">Entry A &mdash; Ledger</span><span class="v">&#8377; 9,400 &middot; Tally, 24 Jun</span></span>
+            <span class="tf"><span class="k">Entry B &mdash; Ledger</span><span class="v">&#8377; 9,400 &middot; Tally, 25 Jun</span></span>
+            <span class="tf"><span class="k">Bank</span><span class="v">one debit only</span></span>
+            <span class="trow__why">Posted twice against a single bank debit. <em>Flagged, not deleted.</em></span>
+          </span></div>
+        <div class="txnpanel__f">Three of five need a human. Nothing here is resolved for you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- documents -->
+<section class="sec-sm">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow rv">What it reads</span>
+      <h2 class="d-sec rv">Documents you already produce.</h2>
+    </div>
+    <div class="trio">
+      <div class="panel rv">
+        <span class="panel__ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3>Statements</h3><p>Bank PDFs and Excel exports, including multi-page scanned statements.</p>
+      </div>
+      <div class="panel rv rv-d1">
+        <span class="panel__ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.7"/><path d="M4 9h16M9 9v10" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <h3>Books</h3><p>Tally and Zoho exports, or any ledger you can produce as CSV.</p>
+      </div>
+      <div class="panel rv rv-d2">
+        <span class="panel__ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <h3>Returns</h3><p>GSTR-2B and Form 26AS, read against what the ledger says.</p>
+      </div>
+    </div>
+    <p class="note">These commitments describe Reconciler AI, the product. Our services hold client data under contract when an engagement requires it; that is set out separately in the <a href="privacy-policy.html" style="color:var(--brand);border-bottom:1px solid var(--rule)">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<!-- calculators cross-link -->
+<section class="sec-sm">
+  <div class="wrap">
+    <div class="xlink rv">
+      <div>
+        <h3>The same checks, done one at a time.</h3>
+        <p>While Reconciler AI is in the waitlist stage, our five free calculators run the individual statutory checks in your browser.</p>
+      </div>
+      <a class="btn btn-line" href="tools/index.html">All five calculators
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- cta band -->
+<section class="sec-sm">
+  <div class="wrap">
+    <div class="band rv">
+      <img class="band__mk" src="assets/logo-light.png" alt="" aria-hidden="true" />
+      <h2 class="d-sec">Take an early-access place.</h2>
+      <a class="btn btn-pr" href="index.html#contact">Join Early Access
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__b">
+        <a class="lockup" href="index.html">
+          <img class="logo-img logo-img--sm" src="assets/logo.png" alt="" width="31" height="30" />
+          <span class="wordmark">Reconciler <span class="ai">AI</span></span>
+        </a>
+        <p>Technology built for institutions — and built to be checked against what was promised.</p>
+      </div>
+      <div><h5>Services</h5><div class="foot__col">
+        <a href="software.html">Custom Software</a>
+        <a href="social.html">Social Media Management</a>
+        <a href="reconciler.html">Reconciler AI</a>
+      </div></div>
+      <div><h5>Resources</h5><div class="foot__col">
+        <a href="tools/index.html">Free tools</a>
+        <a href="tools/tds-section-finder.html">TDS section finder</a>
+        <a href="tools/msme-interest-calculator.html">MSME interest</a>
+      </div></div>
+      <div><h5>Company</h5><div class="foot__col">
+        <a href="team.html">Team</a>
+        <a href="company.html">Company</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="mailto:connect@reconcilerai.com?subject=CV%20%E2%80%94%20Reconciler%20AI">Send a CV</a>
+      </div></div>
+      <div><h5>Legal</h5><div class="foot__col">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-of-use.html">Terms</a>
+        <a href="privacy-policy.html#grievance">Grievance officer</a>
+      </div></div>
+    </div>
+    <div class="foot__close">
+      <h2 class="d-sec">Technology built to be accountable.</h2>
+    </div>
+    <div class="foot__bot">
+      <span>© 2026 Reconciler AI Private Limited · Ghaziabad, India · CIN U62091UP2026PTC240874</span>
+      <nav>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-use.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice">
+  <p>We use only what is needed to run this site, plus anonymous usage counts if you allow them. Declining changes nothing else. <a href="privacy-policy.html">Privacy Policy</a></p>
+  <div class="cookie__a">
+    <button class="btn btn-line btn-sm" id="ckNo" type="button">Decline</button>
+    <button class="btn btn-pr btn-sm" id="ckYes" type="button">Allow</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ body.classList.add('ready'); }); });
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ if(nav) nav.classList.toggle('stuck', scrollY > 8); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+  var targets = [].slice.call(document.querySelectorAll('.rv'));
+  if(reduce || !('IntersectionObserver' in window)){ targets.forEach(function(el){ el.classList.add('in'); }); }
+  else{
+    var rio = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); rio.unobserve(en.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight*0.94) el.classList.add('in'); else rio.observe(el); });
+  }
+  var burger = document.getElementById('burger');
+  if(burger){
+    burger.addEventListener('click', function(){ var open = body.classList.toggle('menu'); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open?'Close menu':'Open menu'); });
+    document.addEventListener('click', function(e){ if(body.classList.contains('menu') && e.target.closest && e.target.closest('.sheet a')){ body.classList.remove('menu'); burger.setAttribute('aria-expanded','false'); } });
+    addEventListener('keydown', function(e){ if(e.key==='Escape' && body.classList.contains('menu')){ body.classList.remove('menu'); burger.setAttribute('aria-expanded','false'); burger.focus(); } });
+  }
+  var bar = document.getElementById('cookie');
+  if(bar){
+    var KEY='rai-consent', stored=null; try{ stored=localStorage.getItem(KEY); }catch(e){}
+    var closeBar=function(v){ bar.classList.remove('up'); try{ localStorage.setItem(KEY,v); }catch(e){} };
+    if(!stored) setTimeout(function(){ bar.classList.add('up'); },1400);
+    var y=document.getElementById('ckYes'), n=document.getElementById('ckNo');
+    if(y) y.addEventListener('click', function(){ closeBar('yes'); });
+    if(n) n.addEventListener('click', function(){ closeBar('no'); });
+  }
+})();
+</script>
+<script>
+(function(){
+  var panel=document.getElementById('txnpanel'); if(!panel) return;
+  [].forEach.call(panel.querySelectorAll('.trow.q'),function(r){
+    var t=function(){var o=r.classList.toggle('show');r.setAttribute('aria-expanded',String(o));};
+    r.addEventListener('click',t);
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+  });
+  var steps=[].slice.call(panel.querySelectorAll('.pipe .s'));
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){ steps.forEach(function(s){s.classList.add('on');}); return; }
+  var i=0,run=false,tm=null;
+  var tick=function(){ steps.forEach(function(s,k){ s.classList.toggle('on',k<=i); }); i=(i+1)%(steps.length+2); };
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&!run){run=true;tick();tm=setInterval(tick,900);}
+      else if(!e.isIntersecting&&run){run=false;clearInterval(tm);}
+    });
+  },{threshold:.3});
+  io.observe(panel);
+})();
+</script>
+<script>
+(function(){
+  var item=document.querySelector('.nav__mid .navitem'); if(!item) return;
+  var top=item.querySelector('.navtop'); if(!top) return;
+  top.setAttribute('aria-haspopup','true'); top.setAttribute('aria-expanded','false');
+  var open=function(v){ item.classList.toggle('open',v); top.setAttribute('aria-expanded',String(v)); };
+  top.addEventListener('click',function(e){ e.preventDefault(); open(!item.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!item.contains(e.target)) open(false); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'){ open(false); top.blur(); } });
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen={};
+  document.addEventListener('mouseover',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(!a) return;
+    var h=a.getAttribute('href'); if(!h||h.charAt(0)==='#'||seen[h]||/^https?:/.test(h)) return;
+    seen[h]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=h; document.head.appendChild(l);
+  },{passive:true});
+  if(reduce) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".html"]'); if(!a) return;
+    if(a.target||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    var h=a.getAttribute('href'); if(!h||/^https?:/.test(h)) return;
+    e.preventDefault(); document.body.classList.add('leaving');
+    setTimeout(function(){ location.href=h; },150);
+  });
+  addEventListener('pageshow',function(){ document.body.classList.remove('leaving'); });
+})();
+</script>
+<script src="js/nav-dock.js" defer></script>
+</body>
+</html>
